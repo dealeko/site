@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dealeko — Comparateur de prix High-tech & Maison</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='white'>%E2%87%84</text></svg>" />
   <style>
     :root {
       --bg: #071324;
@@ -14,7 +15,6 @@
       --cyan: #22d3ee;
       --blue: #2563eb;
       --border: rgba(148, 163, 184, 0.22);
-      --ok: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -30,7 +30,7 @@
     header {
       position: sticky; top: 0; z-index: 20;
       backdrop-filter: blur(10px);
-      background: rgba(7, 19, 36, 0.88);
+      background: rgba(7, 19, 36, 0.9);
       border-bottom: 1px solid var(--border);
     }
     .nav {
@@ -54,9 +54,9 @@
       border-color: transparent; color: #fff;
     }
     .btn.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
-    .hero { padding: 48px 0 28px; text-align: center; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 52px); line-height: 1.1; }
-    .hero p { margin: 0 auto 22px; max-width: 680px; color: var(--muted); font-size: 17px; }
+    .hero { padding: 40px 0 24px; text-align: center; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 50px); line-height: 1.1; }
+    .hero p { margin: 0 auto 20px; max-width: 680px; color: var(--muted); font-size: 17px; }
     .search-box {
       display: flex; gap: 8px; max-width: 640px; margin: 0 auto 14px;
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
@@ -66,7 +66,7 @@
       padding: 10px 12px; font-size: 15px; outline: none;
     }
     .badges { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
-    .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 12px; flex-wrap: wrap; }
+    .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 26px 0 12px; flex-wrap: wrap; }
     .section-title h2 { margin: 0; font-size: 24px; }
     .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .cat-card {
@@ -74,19 +74,25 @@
       padding: 18px; cursor: pointer; text-align: left; color: var(--text);
     }
     .cat-card.selected { border-color: var(--cyan); background: #102a4c; }
-    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 18px; }
+    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .notice {
       background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25);
       border-radius: 12px; padding: 11px 14px; font-size: 13px; color: #cbd5e1; margin-bottom: 18px;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      min-height: 120px;
+    }
     .card {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tag { font-size: 12px; color: var(--cyan); background: rgba(34,211,238,.12); padding: 3px 9px; border-radius: 999px; }
-    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; }
+    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+    .icon-btn.is-on { border-color: var(--cyan); color: var(--cyan); }
     .card h3 { margin: 0; font-size: 17px; }
     .note { margin: 0; color: var(--muted); font-size: 13px; }
     .price-best { font-size: 20px; font-weight: 800; color: #fff; }
@@ -206,34 +212,242 @@
   </footer>
 
   <script>
-    const products = [
-      { id: 1, category: "High-tech", name: "Sony WH-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active de référence, autonomie 30 h", offers: [
-        { merchant: "Amazon", price: 329.00, url: "https://www.amazon.fr/s?k=Sony+WH-1000XM5" },
-        { merchant: "Fnac", price: 349.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-1000XM5" },
-        { merchant: "Boulanger", price: 349.00, url: "https://www.boulanger.com/resultats?tr=Sony+WH-1000XM5" }
-      ]},
-      { id: 2, category: "High-tech", name: "Sony WH-CH720N", emoji: "🎧", checked: "22/12/2026", note: "Léger (192 g), ANC et multipoint Bluetooth", offers: [
-        { merchant: "Amazon", price: 99.00, url: "https://www.amazon.fr/s?k=Sony+WH-CH720N" },
-        { merchant: "Fnac", price: 109.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-CH720N" },
-        { merchant: "Boulanger", price: 109.00, url: "https://www.boulanger.com/resultats?tr=Sony+WH-CH720N" }
-      ]},
-      { id: 3, category: "High-tech", name: "Bose QuietComfort Headphones", emoji: "🎧", checked: "22/12/2026", note: "Confort durable et isolation équilibrée", offers: [
-        { merchant: "Amazon", price: 279.00, url: "https://www.amazon.fr/s?k=Bose+QuietComfort+Headphones" },
-        { merchant: "Fnac", price: 299.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Bose+QuietComfort" },
-        { merchant: "Boulanger", price: 299.00, url: "https://www.boulanger.com/resultats?tr=Bose+QuietComfort" }
-      ]},
-      { id: 4, category: "High-tech", name: "JBL Tune 720BT", emoji: "🎧", checked: "22/12/2026", note: "Jusqu'à 76 h d'autonomie, son JBL Pure Bass", offers: [
-        { merchant: "Amazon", price: 54.99, url: "https://www.amazon.fr/s?k=JBL+Tune+720BT" },
-        { merchant: "Fnac", price: 59.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=JBL+Tune+720BT" },
-        { merchant: "Boulanger", price: 59.99, url: "https://www.boulanger.com/resultats?tr=JBL+Tune+720BT" }
-      ]},
-      { id: 5, category: "High-tech", name: "JBL Live 770NC", emoji: "🎧", checked: "22/12/2026", note: "ANC adaptative et audio spatial", offers: [
-        { merchant: "Amazon", price: 129.00, url: "https://www.amazon.fr/s?k=JBL+Live+770NC" },
-        { merchant: "Fnac", price: 139.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=JBL+Live+770NC" }
-      ]},
-      { id: 6, category: "High-tech", name: "Sony WH-CH520", emoji: "🎧", checked: "22/12/2026", note: "Format supra-aural compact, 50 h d'autonomie", offers: [
-        { merchant: "Amazon", price: 39.00, url: "https://www.amazon.fr/s?k=Sony+WH-CH520" },
-        { merchant: "Fnac", price: 49.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-CH520" },
-        { merchant: "Boulanger", price: 49.99, url: "https://www.boulanger.com/resultats?tr=Sony+WH-CH520" }
-      ]},
-      { id: 7, category: "Maison", name: "Philips Airfryer Série 3000 NA332/00 (6,2 L)", emoji: "🍳",
+    (function () {
+      const PRODUCTS = [
+        { id: 1, category: "High-tech", name: "Sony WH-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active de référence, autonomie 30 h", offers: [
+          { merchant: "Amazon", price: 329.00, url: "https://www.amazon.fr/s?k=Sony+WH-1000XM5" },
+          { merchant: "Fnac", price: 349.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-1000XM5" },
+          { merchant: "Boulanger", price: 349.00, url: "https://www.boulanger.com/resultats?tr=Sony+WH-1000XM5" }
+        ]},
+        { id: 2, category: "High-tech", name: "Sony WH-CH720N", emoji: "🎧", checked: "22/12/2026", note: "Léger (192 g), ANC et multipoint Bluetooth", offers: [
+          { merchant: "Amazon", price: 99.00, url: "https://www.amazon.fr/s?k=Sony+WH-CH720N" },
+          { merchant: "Fnac", price: 109.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-CH720N" },
+          { merchant: "Boulanger", price: 109.00, url: "https://www.boulanger.com/resultats?tr=Sony+WH-CH720N" }
+        ]},
+        { id: 3, category: "High-tech", name: "Bose QuietComfort Headphones", emoji: "🎧", checked: "22/12/2026", note: "Confort durable et isolation équilibrée", offers: [
+          { merchant: "Amazon", price: 279.00, url: "https://www.amazon.fr/s?k=Bose+QuietComfort+Headphones" },
+          { merchant: "Fnac", price: 299.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Bose+QuietComfort" },
+          { merchant: "Boulanger", price: 299.00, url: "https://www.boulanger.com/resultats?tr=Bose+QuietComfort" }
+        ]},
+        { id: 4, category: "High-tech", name: "JBL Tune 720BT", emoji: "🎧", checked: "22/12/2026", note: "Jusqu'à 76 h d'autonomie, son JBL Pure Bass", offers: [
+          { merchant: "Amazon", price: 54.99, url: "https://www.amazon.fr/s?k=JBL+Tune+720BT" },
+          { merchant: "Fnac", price: 59.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=JBL+Tune+720BT" },
+          { merchant: "Boulanger", price: 59.99, url: "https://www.boulanger.com/resultats?tr=JBL+Tune+720BT" }
+        ]},
+        { id: 5, category: "High-tech", name: "JBL Live 770NC", emoji: "🎧", checked: "22/12/2026", note: "ANC adaptative et audio spatial", offers: [
+          { merchant: "Amazon", price: 129.00, url: "https://www.amazon.fr/s?k=JBL+Live+770NC" },
+          { merchant: "Fnac", price: 139.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=JBL+Live+770NC" }
+        ]},
+        { id: 6, category: "High-tech", name: "Sony WH-CH520", emoji: "🎧", checked: "22/12/2026", note: "Format supra-aural compact, 50 h d'autonomie", offers: [
+          { merchant: "Amazon", price: 39.00, url: "https://www.amazon.fr/s?k=Sony+WH-CH520" },
+          { merchant: "Fnac", price: 49.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Sony+WH-CH520" },
+          { merchant: "Boulanger", price: 49.99, url: "https://www.boulanger.com/resultats?tr=Sony+WH-CH520" }
+        ]},
+        { id: 7, category: "Maison", name: "Philips Airfryer Série 3000 NA332/00 (6,2 L)", emoji: "🍳", checked: "20/12/2026", note: "Fenêtre de cuisson éclairée et technologie RapidAir", offers: [
+          { merchant: "Amazon", price: 169.99, url: "https://www.amazon.fr/s?k=Philips+Airfryer+NA332/00" },
+          { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/ref/1218701" }
+        ]},
+        { id: 8, category: "Maison", name: "Philips Airfryer Série 3000 NA352/00 (9 L)", emoji: "🍳", checked: "20/12/2026", note: "Double panier 3 L + 6 L pour familles", offers: [
+          { merchant: "Amazon", price: 189.99, url: "https://www.amazon.fr/s?k=Philips+Airfryer+NA352/00" },
+          { merchant: "Boulanger", price: 199.99, url: "https://www.boulanger.com/ref/1203629" }
+        ]},
+        { id: 9, category: "Maison", name: "Ninja Foodi MAX Dual Zone AF400EU (9,5 L)", emoji: "🍳", checked: "22/12/2026", note: "2 tiroirs indépendants avec fonction SYNC", offers: [
+          { merchant: "Amazon", price: 179.99, url: "https://www.amazon.fr/s?k=Ninja+AF400EU" },
+          { merchant: "Boulanger", price: 199.99, url: "https://www.boulanger.com/resultats?tr=Ninja+AF400EU" },
+          { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Ninja+AF400EU" }
+        ]},
+        { id: 10, category: "Maison", name: "Ninja Double Stack XL SL400EU (9,5 L)", emoji: "🍳", checked: "22/12/2026", note: "2 tiroirs superposés gain de place sur plan de travail", offers: [
+          { merchant: "Amazon", price: 219.99, url: "https://www.amazon.fr/s?k=Ninja+SL400EU" },
+          { merchant: "Boulanger", price: 229.99, url: "https://www.boulanger.com/resultats?tr=Ninja+SL400EU" },
+          { merchant: "Fnac", price: 229.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Ninja+SL400EU" }
+        ]},
+        { id: 11, category: "Maison", name: "Moulinex Dual Easy Fry & Grill EZ905 (8,3 L)", emoji: "🍳", checked: "22/12/2026", note: "Double tiroir + fonction grill", offers: [
+          { merchant: "Amazon", price: 169.99, url: "https://www.amazon.fr/s?k=Moulinex+EZ905" },
+          { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/resultats?tr=Moulinex+EZ905" },
+          { merchant: "Fnac", price: 189.99, url: "https://www.fnac.com/SearchResult/ResultList.aspx?Search=Moulinex+EZ905" }
+        ]},
+        { id: 12, category: "Maison", name: "Cosori Dual Blaze Chef Edition (6,4 L)", emoji: "🍳", checked: "22/12/2026", note: "Double résistance haut/bas sans retournement", offers: [
+          { merchant: "Amazon", price: 159.99, url: "https://www.amazon.fr/s?k=Cosori+Dual+Blaze" },
+          { merchant: "Boulanger", price: 169.99, url: "https://www.boulanger.com/resultats?tr=Cosori+Dual+Blaze" }
+        ]}
+      ];
+
+      const STORAGE_FAVS = "dealeko_favs_v1";
+      let favIds = [];
+      try {
+        favIds = JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]");
+        if (!Array.isArray(favIds)) favIds = [];
+      } catch (_) {
+        favIds = [];
+      }
+
+      let compareIds = [];
+      let activeFilter = "all";
+      let searchQuery = "";
+
+      const gridEl = document.getElementById("products-grid");
+      const favCountEl = document.getElementById("fav-count");
+      const compareBarEl = document.getElementById("compare-bar");
+      const compareLabelEl = document.getElementById("compare-label");
+      const dialogEl = document.getElementById("info-dialog");
+      const dialogTitleEl = document.getElementById("dialog-title");
+      const dialogBodyEl = document.getElementById("dialog-body");
+
+      function fmtPrice(v) {
+        return Number(v).toFixed(2).replace(".", ",") + " €";
+      }
+
+      function saveFavs() {
+        try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(favIds)); } catch (_) {}
+        if (favCountEl) favCountEl.textContent = String(favIds.length);
+      }
+
+      function updateCompareBar() {
+        if (!compareLabelEl || !compareBarEl) return;
+        compareLabelEl.textContent = `Comparer les produits (${compareIds.length}/3)`;
+        compareBarEl.classList.toggle("show", compareIds.length > 0);
+      }
+
+      function setFilter(filter) {
+        activeFilter = filter;
+        document.querySelectorAll("[data-filter]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.filter === filter);
+        });
+        document.querySelectorAll(".cat-card").forEach(card => {
+          const cat = card.dataset.cat;
+          card.classList.toggle("selected", (filter === "all" && cat === "all") || cat === filter);
+        });
+        render();
+      }
+
+      function render() {
+        if (!gridEl) return;
+        if (!Array.isArray(PRODUCTS) || PRODUCTS.length === 0) {
+          gridEl.innerHTML = `<div class="notice" style="grid-column:1/-1;">Catalogue indisponible.</div>`;
+          return;
+        }
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PRODUCTS.filter(p => {
+          if (activeFilter === "High-tech" && p.category !== "High-tech") return false;
+          if (activeFilter === "Maison" && p.category !== "Maison") return false;
+          if (activeFilter === "favs" && !favIds.includes(p.id)) return false;
+          if (!q) return true;
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.note.toLowerCase().includes(q) ||
+            p.offers.some(o => o.merchant.toLowerCase().includes(q))
+          );
+        });
+
+        if (!filtered.length) {
+          gridEl.innerHTML = `<div class="notice" style="grid-column:1/-1;">Aucun produit ne correspond à votre sélection.</div>`;
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(p => {
+          const sorted = [...p.offers].sort((a, b) => a.price - b.price);
+          const best = sorted[0];
+          const isFav = favIds.includes(p.id);
+          const isCmp = compareIds.includes(p.id);
+          return `
+            <article class="card">
+              <div class="card-top">
+                <span class="tag">${p.category}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="icon-btn ${isFav ? "is-on" : ""}" type="button" data-fav="${p.id}" title="Favori">${isFav ? "♥" : "♡"}</button>
+                  <button class="icon-btn ${isCmp ? "is-on" : ""}" type="button" data-cmp="${p.id}">${isCmp ? "✓ Comparé" : "+ Comparer"}</button>
+                </div>
+              </div>
+              <h3>${p.emoji} ${p.name}</h3>
+              <p class="note">${p.note}</p>
+              <div class="price-best">Dès ${fmtPrice(best.price)} <span class="note" style="font-weight:400;">(MAJ ${p.checked})</span></div>
+              <div class="offers">
+                ${sorted.map(o => `
+                  <div class="offer-row">
+                    <span>${o.merchant} — <strong>${fmtPrice(o.price)}</strong></span>
+                    <a href="${o.url}" target="_blank" rel="nofollow sponsored noopener">Voir →</a>
+                  </div>
+                `).join("")}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      gridEl.addEventListener("click", e => {
+        const favBtn = e.target.closest("[data-fav]");
+        if (favBtn) {
+          const id = Number(favBtn.dataset.fav);
+          favIds = favIds.includes(id) ? favIds.filter(x => x !== id) : [...favIds, id];
+          saveFavs();
+          render();
+          return;
+        }
+        const cmpBtn = e.target.closest("[data-cmp]");
+        if (cmpBtn) {
+          const id = Number(cmpBtn.dataset.cmp);
+          if (compareIds.includes(id)) {
+            compareIds = compareIds.filter(x => x !== id);
+          } else {
+            if (compareIds.length >= 3) {
+              alert("Vous pouvez comparer jusqu'à 3 produits maximum.");
+              return;
+            }
+            compareIds = [...compareIds, id];
+          }
+          updateCompareBar();
+          render();
+        }
+      });
+
+      const docs = {
+        guide: {
+          title: "Guide d'achat Dealeko",
+          html: "<p><strong>Casques Bluetooth :</strong> privilégiez l'ANC si vous voyagez souvent, ou un modèle léger à grande autonomie pour le bureau.</p><p><strong>Airfryers :</strong> comptez 6 L+ pour 3 à 4 personnes, et double cuve si vous préparez accompagnement + plat en même temps.</p>"
+        },
+        concept: {
+          title: "Notre concept",
+          html: "<p>Dealeko centralise les offres publiques des marchands français (Amazon, Fnac, Boulanger) pour comparer rapidement les prix sans parcourir dix onglets.</p>"
+        },
+        mentions: {
+          title: "Mentions légales",
+          html: "<p>Éditeur : Dealeko (dealeko.fr). Hébergement : Cloudflare. Contact : via votre espace d'administration.</p>"
+        },
+        cgu: {
+          title: "Conditions Générales d'Utilisation",
+          html: "<p>Les prix et disponibilités sont fournis à titre indicatif et restent soumis aux conditions finales du marchand sélectionné.</p>"
+        },
+        privacy: {
+          title: "Politique de confidentialité",
+          html: "<p>Vos favoris sont enregistrés localement dans votre navigateur (<code>localStorage</code>). Aucun cookie publicitaire tiers n'est déposé par ce fichier.</p>"
+        }
+      };
+
+      document.querySelectorAll("[data-doc]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          const doc = docs[el.dataset.doc];
+          if (!doc) return;
+          dialogTitleEl.textContent = doc.title;
+          dialogBodyEl.innerHTML = doc.html;
+          if (typeof dialogEl.showModal === "function") dialogEl.showModal();
+        });
+      });
+
+      document.getElementById("close-dialog-btn").addEventListener("click", () => dialogEl.close());
+      document.getElementById("search-form").addEventListener("submit", e => {
+        e.preventDefault();
+        searchQuery = document.getElementById("search-input").value;
+        setFilter("all");
+        document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("search-input").addEventListener("input", e => {
+        searchQuery = e.target.value;
+        render();
+      });
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+      });
+      document.querySelectorAll(".cat-card").forEach(card => {
