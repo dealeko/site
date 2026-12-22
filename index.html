@@ -451,3 +451,40 @@
         btn.addEventListener("click", () => setFilter(btn.dataset.filter));
       });
       document.querySelectorAll(".cat-card").forEach(card => {
+        card.addEventListener("click", () => {
+          setFilter(card.dataset.cat);
+          document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      document.getElementById("see-all-link").addEventListener("click", () => setFilter("all"));
+      document.getElementById("fav-filter-btn").addEventListener("click", () => {
+        setFilter("favs");
+        document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("clear-compare-btn").addEventListener("click", () => {
+        compareIds = [];
+        updateCompareBar();
+        render();
+      });
+      document.getElementById("open-compare-btn").addEventListener("click", () => {
+        const items = compareIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+        if (!items.length) return;
+        const row = (label, fn) => `<tr><th>${label}</th>${items.map(p => `<td>${fn(p)}</td>`).join("")}</tr>`;
+        dialogTitleEl.textContent = "Comparaison";
+        dialogBodyEl.innerHTML = `<div style="overflow-x:auto"><table class="compare-table">
+          ${row("Produit", p => p.name)}
+          ${row("Catégorie", p => p.category)}
+          ${row("Points clés", p => p.note)}
+          ${row("Meilleur prix", p => fmtPrice(Math.min(...p.offers.map(o => o.price))))}
+          ${row("Offres", p => p.offers.map(o => `<a href="${o.url}" target="_blank" rel="nofollow sponsored noopener">${o.merchant} : ${fmtPrice(o.price)}</a>`).join("<br>"))}
+        </table></div>`;
+        if (typeof dialogEl.showModal === "function") dialogEl.showModal();
+      });
+
+      saveFavs();
+      updateCompareBar();
+      render();
+    })();
+  </script>
+</body>
+</html>
