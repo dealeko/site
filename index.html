@@ -138,7 +138,7 @@
       <h1>Le bon prix.</h1>
       <p>Comparez les meilleures références High-tech et Maison chez les principaux marchands français, au même endroit.</p>
       <form class="search-box" id="search-form">
-        <input id="search-input" type="search" placeholder="Que recherchez-vous ? (ex. Sony, JBL, Ninja, Airfryer...)" />
+        <input id="search-input" type="search" placeholder="Que recherchez-vous ? (ex. Sony, JBL, Dyson, café...)" />
         <button class="btn btn-primary" type="submit">Rechercher →</button>
       </form>
       <div class="badges">
@@ -155,13 +155,13 @@
       </div>
       <div class="cats">
         <button class="cat-card selected" data-cat="all" type="button">
-          <strong>Tout voir</strong><br /><span class="note">12 produits</span>
+          <strong>Tout voir</strong><br /><span class="note">24 produits</span>
         </button>
         <button class="cat-card" data-cat="High-tech" type="button">
-          <strong>High-tech</strong><br /><span class="note">Casques Bluetooth</span>
+          <strong>High-tech</strong><br /><span class="note">Casques, écouteurs, enceintes</span>
         </button>
         <button class="cat-card" data-cat="Maison" type="button">
-          <strong>Maison</strong><br /><span class="note">Airfryers</span>
+          <strong>Maison</strong><br /><span class="note">Cuisine, café, aspirateurs</span>
         </button>
       </div>
     </section>
@@ -266,6 +266,53 @@
         { id: 12, category: "Maison", name: "Cosori Dual Blaze Chef Edition (6,4 L)", emoji: "🍳", checked: "22/12/2026", note: "Double résistance haut/bas sans retournement", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/s?k=Cosori+Dual+Blaze" },
           { merchant: "Boulanger", price: null, url: "https://www.boulanger.com/resultats?tr=Cosori+Dual+Blaze" }
+        ]},
+        { id: 13, category: "High-tech", name: "JBL Flip 7", emoji: "🔊", checked: "22/12/2026", note: "Enceinte portable étanche, autonomie 16 h", offers: [
+          { merchant: "Fnac", price: 99.99, url: "https://www.fnac.com/Enceinte-portable-etanche-sans-fil-Bluetooth-JBL-Flip-7-Noir/a21336199/w-4" },
+          { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1218032" }
+        ]},
+        { id: 14, category: "High-tech", name: "JBL Charge 6", emoji: "🔊", checked: "22/12/2026", note: "Enceinte Bluetooth, autonomie 28 h", offers: [
+          { merchant: "Fnac", price: 129.99, url: "https://www.fnac.com/Enceinte-sans-fil-JBL-Charge-6-Bluetooth-Noir/a21336209/w-4" },
+          { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1218045" }
+        ]},
+        { id: 15, category: "High-tech", name: "Sony ULT Field 1", emoji: "🔊", checked: "22/12/2026", note: "Enceinte compacte étanche, autonomie 12 h", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0D6WFH1TT" },
+          { merchant: "Fnac", price: 69.99, url: "https://www.fnac.com/Enceinte-portable-sans-fil-Sony-Bluetooth-ULT-Field-1-Noir/a19922200/w-4" },
+          { merchant: "Boulanger", price: 69.99, url: "https://www.boulanger.com/ref/1203647" }
+        ]},
+        { id: 16, category: "High-tech", name: "Apple AirPods 4 avec réduction de bruit", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active, jusqu'à 30 h d'autonomie", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DGHYDYJL" },
+          { merchant: "Boulanger", price: 129.00, url: "https://www.boulanger.com/ref/1212702" }
+        ]},
+        { id: 17, category: "High-tech", name: "Sony WF-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 36 h", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0C4TLFZSZ" },
+          { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/Ecouteurs-intra-auriculaires-sans-fil-Sony-WF-1000XM5-a-reduction-de-bruit-Noir/a18240997/w-4" },
+          { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1192702" }
+        ]},
+        { id: 18, category: "High-tech", name: "Samsung Galaxy Buds3 FE", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 30 h", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0FWDYN3FV" },
+          { merchant: "Fnac", price: 149.99, url: "https://www.fnac.com/Ecouteurs-Samsung-Galaxy-Buds3-FE-Bluetooth-avec-reduction-active-du-bruit-Noir/a21919578/w-4" },
+          { merchant: "Boulanger", price: 149.99, url: "https://www.boulanger.com/ref/1227292" }
+        ]},
+        { id: 19, category: "Maison", name: "Dyson V8 Advanced", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, 40 min d'autonomie, 2,5 kg", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DXZST2JG" },
+          { merchant: "Boulanger", price: 379.28, url: "https://www.boulanger.com/ref/1201654" }
+        ]},
+        { id: 20, category: "Maison", name: "Tineco Pure One S50 Pro", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, autonomie 1 h 35", offers: [
+          { merchant: "Boulanger", price: 399.99, url: "https://www.boulanger.com/ref/1250151" }
+        ]},
+        { id: 21, category: "Maison", name: "De'Longhi Magnifica S ECAM22.115.B", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur avec buse vapeur", offers: [
+          { merchant: "Boulanger", price: 299.99, url: "https://www.boulanger.com/ref/1240228" }
+        ]},
+        { id: 22, category: "Maison", name: "Philips Série 2200 EP2220/10", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur à meules céramique et mousseur à lait", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B07MMSHC4R" },
+          { merchant: "Fnac", price: 329.99, url: "https://www.fnac.com/Expresso-avec-broyeur-a-grains-Philips-EP2220-10-Noir/a13427951/w-4" }
+        ]},
+        { id: 23, category: "Maison", name: "Nespresso Krups Essenza Mini", emoji: "☕", checked: "22/12/2026", note: "Machine à capsules compacte", offers: [
+          { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1105965" }
+        ]},
+        { id: 24, category: "Maison", name: "Cosori TurboBlaze Chef Edition (6 L)", emoji: "🍳", checked: "22/12/2026", note: "Friteuse sans huile, 9 programmes, 1725 W", offers: [
+          { merchant: "Boulanger", price: 109.99, url: "https://www.boulanger.com/ref/9000684677" }
         ]}
       ];
 
@@ -403,7 +450,7 @@
       const docs = {
         guide: {
           title: "Guide d'achat Dealeko",
-          html: "<p><strong>Casques Bluetooth :</strong> privilégiez l'ANC si vous voyagez souvent, ou un modèle léger à grande autonomie pour le bureau.</p><p><strong>Airfryers :</strong> comptez 6 L+ pour 3 à 4 personnes, et double cuve si vous préparez accompagnement + plat en même temps.</p>"
+          html: "<p><strong>Casques Bluetooth :</strong> privilégiez l'ANC si vous voyagez souvent, ou un modèle léger à grande autonomie pour le bureau.</p><p><strong>Airfryers :</strong> comptez 6 L+ pour 3 à 4 personnes, et double cuve si vous préparez accompagnement + plat en même temps.</p><p><strong>Café :</strong> un broyeur à grains coûte plus cher à l'achat ; les capsules prennent moins de place.</p><p><strong>Aspirateurs balais :</strong> comparez l'autonomie et le poids.</p>"
         },
         concept: {
           title: "Notre concept",
