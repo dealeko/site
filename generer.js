@@ -40,7 +40,7 @@ function page(p) {
   </style>
 </head>
 <body>
-  <header><div class="container nav"><a class="brand" href="/"><span class="logo">⇄</span><span>DEALEKO</span></a></div></header>
+  <header><div class="container nav"><a class="brand" href="/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><rect x="13" y="14" width="10" height="36" rx="5" fill="#fff" opacity=".55"/><rect x="27" y="24" width="10" height="26" rx="5" fill="#fff" opacity=".75"/><rect x="41" y="34" width="10" height="16" rx="5" fill="#fff"/></svg><span>Deal<span class="brand-eko">eko</span></span></a></div></header>
   <main class="container fiche">
     <p class="fil"><a href="/">Accueil</a> › ${esc(p.category)}</p>
     <article class="card">
@@ -99,7 +99,7 @@ function guide() {
   </style>
 </head>
 <body>
-  <header><div class="container nav"><a class="brand" href="/"><span class="logo">⇄</span><span>DEALEKO</span></a></div></header>
+  <header><div class="container nav"><a class="brand" href="/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><rect x="13" y="14" width="10" height="36" rx="5" fill="#fff" opacity=".55"/><rect x="27" y="24" width="10" height="26" rx="5" fill="#fff" opacity=".75"/><rect x="41" y="34" width="10" height="16" rx="5" fill="#fff"/></svg><span>Deal<span class="brand-eko">eko</span></span></a></div></header>
   <main class="container guide">
     <p class="note"><a href="/">Accueil</a> › Guides</p>
     <h1>${titre}</h1>
