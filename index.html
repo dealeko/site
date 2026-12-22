@@ -124,6 +124,14 @@
     .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
     footer { margin-top: 56px; border-top: 1px solid var(--border); padding: 24px 0 44px; color: var(--muted); font-size: 13px; }
     .footer-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    @media (max-width: 640px) {
+      .nav { padding-left: 16px; padding-right: 16px; flex-wrap: wrap; gap: 8px; }
+      .nav-links { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 8px; font-size: 13px; white-space: nowrap; }
+      .nav-links a[data-doc="concept"] { display: none; }
+      .nav-links .btn { padding: 6px 10px; font-size: 13px; }
+      .search-box .btn { white-space: nowrap; flex: none; padding-left: 12px; padding-right: 12px; font-size: 13px; }
+      .search-box input { min-width: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -145,7 +153,7 @@
       <h1>Le bon prix.</h1>
       <p>Comparez les meilleures références High-tech et Maison chez les principaux marchands français, au même endroit.</p>
       <form class="search-box" id="search-form">
-        <input id="search-input" type="search" placeholder="Que recherchez-vous ? (ex. Sony, JBL, Dyson, café...)" />
+        <input id="search-input" type="search" placeholder="Sony, JBL, café..." aria-label="Rechercher un produit" />
         <button class="btn btn-primary" type="submit">Rechercher →</button>
       </form>
       <div class="badges">
