@@ -139,4 +139,8 @@ const products=[
   {merchant:"Boulanger",price:169.99,url:"https://www.boulanger.com/resultats?tr=Cosori+Dual+Blaze"}
 ]}
 ];
-saveFavs();render();updateCompareButton();</script></body></html> 
+<script>
+if (typeof saveFavs === "function") saveFavs();
+if (typeof render === "function") render();
+if (typeof updateCompareButton === "function") updateCompareButton();
+</script></body></html> 
