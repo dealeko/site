@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Comparez les prix High-tech et Maison chez Amazon, Fnac et Boulanger : casques, enceintes, airfryers, aspirateurs, machines à café." />
+  <link rel="canonical" href="https://dealeko.fr/" />
   <title>Dealeko — Comparateur de prix High-tech & Maison</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36' fill='white'>%E2%87%84</text></svg>" />
   <style>
@@ -96,6 +98,8 @@
     .card-visual { position: relative; background: var(--bg-soft); border-radius: 12px; height: 130px; display: flex; align-items: center; justify-content: center; }
     .card-visual svg { height: 100px; width: auto; }
     .card-visual span { position: absolute; right: 8px; bottom: 5px; font-size: 10px; color: var(--muted); }
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card h3 a:hover { color: var(--cyan); }
     .card h3 { margin: 0; font-size: 17px; }
     .note { margin: 0; color: var(--muted); font-size: 13px; }
     .price-best { font-size: 20px; font-weight: 800; color: #fff; }
@@ -350,6 +354,8 @@
       const dialogTitleEl = document.getElementById("dialog-title");
       const dialogBodyEl = document.getElementById("dialog-body");
 
+      const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
       function fmtPrice(v) {
         if (v === null) return "Voir le prix";
         return Number(v).toFixed(2).replace(".", ",") + " €";
@@ -419,7 +425,7 @@
                 </div>
               </div>
               ${visuel(p)}
-              <h3>${p.name}</h3>
+              <h3><a href="/produits/${slug(p.name)}">${p.name}</a></h3>
               <p class="note">${p.note}</p>
               <div class="price-best">${best.price === null ? "Prix chez le marchand" : `Dès ${fmtPrice(best.price)} <span class="note" style="font-weight:400;">(relevé le ${p.checked})</span>`}</div>
               <div class="offers">
