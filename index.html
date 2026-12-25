@@ -227,38 +227,39 @@
   <script>
     (function () {
       const PRODUCTS = [
-        { id: 1, category: "High-tech", type: "casque", name: "Sony WH-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active de référence, autonomie 30 h", offers: [
+        { id: 1, category: "High-tech", type: "casque", name: "Sony WH-1000XM5", emoji: "🎧", checked: "25/12/2026", note: "Réduction de bruit active de référence, autonomie 30 h", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B09XS7JWHH" },
           { merchant: "Fnac", price: 269.99, url: "https://www.fnac.com/Casque-audio-a-reduction-de-bruit-Bluetooth-Sony-WH1000XM5-Noir/a16864769/w-4" },
-          { merchant: "Boulanger", price: 269.99, url: "https://www.boulanger.com/ref/1178789" }
+          { merchant: "Boulanger", price: 229.99, url: "https://www.boulanger.com/ref/1178789" }
         ]},
-        { id: 2, category: "High-tech", type: "casque", name: "Sony WH-CH720N", emoji: "🎧", checked: "22/12/2026", note: "Léger (192 g), ANC et multipoint Bluetooth", offers: [
+        { id: 2, category: "High-tech", type: "casque", name: "Sony WH-CH720N", emoji: "🎧", checked: "25/12/2026", note: "Léger (192 g), ANC et multipoint Bluetooth", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BS1QCFHX" },
           { merchant: "Fnac", price: 55.99, url: "https://www.fnac.com/Casque-audio-sans-fil-SONY-Bluetooth-a-reduction-de-bruit-WH-CH720N-Noir/a17689644/w-4" }
         ]},
-        { id: 3, category: "High-tech", type: "casque", name: "Bose QuietComfort Headphones", emoji: "🎧", checked: "22/12/2026", note: "Confort durable et isolation équilibrée", offers: [
+        { id: 3, category: "High-tech", type: "casque", name: "Bose QuietComfort Headphones", emoji: "🎧", checked: "25/12/2026", note: "Confort durable et isolation équilibrée", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CCZ26B5V" },
           { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/Casque-circum-aural-sans-fil-Bluetooth-Bose-QuietComfort-a-reduction-de-bruit-Noir/a18438844/w-4" },
           { merchant: "Boulanger", price: 289.99, url: "https://www.boulanger.com/ref/1205181" }
         ]},
-        { id: 4, category: "High-tech", type: "casque", name: "JBL Tune 720BT", emoji: "🎧", checked: "22/12/2026", note: "Jusqu'à 76 h d'autonomie, son JBL Pure Bass", offers: [
+        { id: 4, category: "High-tech", type: "casque", name: "JBL Tune 720BT", emoji: "🎧", checked: "25/12/2026", note: "Jusqu'à 76 h d'autonomie, son JBL Pure Bass", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BWVQKSSY" },
           { merchant: "Fnac", price: 49.99, url: "https://www.fnac.com/Casque-arceau-circum-aural-sans-fil-Bluetooth-JBL-Tune-720BT-Noir/a17754086/w-4" },
           { merchant: "Boulanger", price: 61.76, url: "https://www.boulanger.com/ref/1189078" }
         ]},
-        { id: 5, category: "High-tech", type: "casque", name: "JBL Live 770NC", emoji: "🎧", checked: "22/12/2026", note: "ANC adaptative et audio spatial", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CJZPYV8Q" }
+        { id: 5, category: "High-tech", type: "casque", name: "JBL Live 770NC", emoji: "🎧", checked: "25/12/2026", note: "ANC adaptative et audio spatial", offers: [
+          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CJZPYV8Q" },
+          { merchant: "Fnac", price: 99.99, url: "https://www.fnac.com/Casque-Circum-Auriculaire-sans-fil-Bluetooth-JBL-Live-770-NC-a-reduction-de-bruit-adaptative-Noir/a18336880/w-4" }
         ]},
-        { id: 6, category: "High-tech", type: "casque", name: "Sony WH-CH520", emoji: "🎧", checked: "22/12/2026", note: "Format supra-aural compact, 50 h d'autonomie", offers: [
+        { id: 6, category: "High-tech", type: "casque", name: "Sony WH-CH520", emoji: "🎧", checked: "25/12/2026", note: "Format supra-aural compact, 50 h d'autonomie", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BVQ1GL18" },
           { merchant: "Fnac", price: 25.99, url: "https://www.fnac.com/Casque-arceau-sans-fil-Bluetooth-Multipoint-Sony-WHCH520-Noir/a17689640/w-4" },
           { merchant: "Boulanger", price: 34.99, url: "https://www.boulanger.com/ref/1187808" }
         ]},
-        { id: 7, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA332/00 (6,2 L)", emoji: "🍳", checked: "22/12/2026", note: "Fenêtre de cuisson éclairée et technologie RapidAir", offers: [
+        { id: 7, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA332/00 (6,2 L)", emoji: "🍳", checked: "25/12/2026", note: "Fenêtre de cuisson éclairée et technologie RapidAir", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DT9RV287" },
           { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/ref/1218701" }
         ]},
-        { id: 8, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA352/00 (9 L)", emoji: "🍳", checked: "22/12/2026", note: "Double panier 3 L + 6 L pour familles", offers: [
+        { id: 8, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA352/00 (9 L)", emoji: "🍳", checked: "25/12/2026", note: "Double panier 3 L + 6 L pour familles", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0D4ZCRPKL" },
           { merchant: "Boulanger", price: 199.99, url: "https://www.boulanger.com/ref/1203629" }
         ]},
@@ -266,12 +267,12 @@
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B09DGBJN2C" },
           { merchant: "Boulanger", price: null, url: "https://www.boulanger.com/resultats?tr=Ninja+AF400EU" }
         ]},
-        { id: 10, category: "Maison", type: "airfryer", name: "Ninja Double Stack XL SL400EU (9,5 L)", emoji: "🍳", checked: "22/12/2026", note: "2 tiroirs superposés gain de place sur plan de travail", offers: [
+        { id: 10, category: "Maison", type: "airfryer", name: "Ninja Double Stack XL SL400EU (9,5 L)", emoji: "🍳", checked: "25/12/2026", note: "2 tiroirs superposés gain de place sur plan de travail", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CZPJ1HFP" },
           { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/ref/1205642" },
           { merchant: "Fnac", price: 179.99, url: "https://www.fnac.com/Friteuse-Ninja-Double-Stack-DualZone-SL400EU-2470-W-Noir-et-Gris/a20266262/w-4" }
         ]},
-        { id: 11, category: "Maison", type: "airfryer", name: "Moulinex Dual Easy Fry & Grill EZ905 (8,3 L)", emoji: "🍳", checked: "22/12/2026", note: "Double tiroir + fonction grill", offers: [
+        { id: 11, category: "Maison", type: "airfryer", name: "Moulinex Dual Easy Fry & Grill EZ905 (8,3 L)", emoji: "🍳", checked: "25/12/2026", note: "Double tiroir + fonction grill", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DDC84KLC" },
           { merchant: "Boulanger", price: 139.99, url: "https://www.boulanger.com/ref/1197129" },
           { merchant: "Fnac", price: 139.99, url: "https://www.fnac.com/Moulinex-friteuse-a-air-Dual-Easy-Fry-et-Grill-Inox-2-tiroirs-EZ905D20/a18524181/w-4" }
@@ -280,51 +281,51 @@
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/s?k=Cosori+Dual+Blaze" },
           { merchant: "Boulanger", price: null, url: "https://www.boulanger.com/resultats?tr=Cosori+Dual+Blaze" }
         ]},
-        { id: 13, category: "High-tech", type: "enceinte", name: "JBL Flip 7", emoji: "🔊", checked: "22/12/2026", note: "Enceinte portable étanche, autonomie 16 h", offers: [
+        { id: 13, category: "High-tech", type: "enceinte", name: "JBL Flip 7", emoji: "🔊", checked: "25/12/2026", note: "Enceinte portable étanche, autonomie 16 h", offers: [
           { merchant: "Fnac", price: 99.99, url: "https://www.fnac.com/Enceinte-portable-etanche-sans-fil-Bluetooth-JBL-Flip-7-Noir/a21336199/w-4" },
           { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1218032" }
         ]},
-        { id: 14, category: "High-tech", type: "enceinte", name: "JBL Charge 6", emoji: "🔊", checked: "22/12/2026", note: "Enceinte Bluetooth, autonomie 28 h", offers: [
+        { id: 14, category: "High-tech", type: "enceinte", name: "JBL Charge 6", emoji: "🔊", checked: "25/12/2026", note: "Enceinte Bluetooth, autonomie 28 h", offers: [
           { merchant: "Fnac", price: 129.99, url: "https://www.fnac.com/Enceinte-sans-fil-JBL-Charge-6-Bluetooth-Noir/a21336209/w-4" },
           { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1218045" }
         ]},
-        { id: 15, category: "High-tech", type: "enceinte", name: "Sony ULT Field 1", emoji: "🔊", checked: "22/12/2026", note: "Enceinte compacte étanche, autonomie 12 h", offers: [
+        { id: 15, category: "High-tech", type: "enceinte", name: "Sony ULT Field 1", emoji: "🔊", checked: "25/12/2026", note: "Enceinte compacte étanche, autonomie 12 h", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0D6WFH1TT" },
           { merchant: "Fnac", price: 69.99, url: "https://www.fnac.com/Enceinte-portable-sans-fil-Sony-Bluetooth-ULT-Field-1-Noir/a19922200/w-4" },
           { merchant: "Boulanger", price: 69.99, url: "https://www.boulanger.com/ref/1203647" }
         ]},
-        { id: 16, category: "High-tech", type: "ecouteurs", name: "Apple AirPods 4 avec réduction de bruit", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active, jusqu'à 30 h d'autonomie", offers: [
+        { id: 16, category: "High-tech", type: "ecouteurs", name: "Apple AirPods 4 avec réduction de bruit", emoji: "🎧", checked: "25/12/2026", note: "Réduction de bruit active, jusqu'à 30 h d'autonomie", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DGHYDYJL" },
           { merchant: "Boulanger", price: 129.00, url: "https://www.boulanger.com/ref/1212702" }
         ]},
-        { id: 17, category: "High-tech", type: "ecouteurs", name: "Sony WF-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 36 h", offers: [
+        { id: 17, category: "High-tech", type: "ecouteurs", name: "Sony WF-1000XM5", emoji: "🎧", checked: "25/12/2026", note: "Écouteurs à réduction de bruit, autonomie 36 h", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0C4TLFZSZ" },
           { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/Ecouteurs-intra-auriculaires-sans-fil-Sony-WF-1000XM5-a-reduction-de-bruit-Noir/a18240997/w-4" },
-          { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1192702" }
+          { merchant: "Boulanger", price: 199.99, url: "https://www.boulanger.com/ref/1192702" }
         ]},
-        { id: 18, category: "High-tech", type: "ecouteurs", name: "Samsung Galaxy Buds3 FE", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 30 h", offers: [
+        { id: 18, category: "High-tech", type: "ecouteurs", name: "Samsung Galaxy Buds3 FE", emoji: "🎧", checked: "25/12/2026", note: "Écouteurs à réduction de bruit, autonomie 30 h", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0FWDYN3FV" },
           { merchant: "Fnac", price: 149.99, url: "https://www.fnac.com/Ecouteurs-Samsung-Galaxy-Buds3-FE-Bluetooth-avec-reduction-active-du-bruit-Noir/a21919578/w-4" },
           { merchant: "Boulanger", price: 149.99, url: "https://www.boulanger.com/ref/1227292" }
         ]},
-        { id: 19, category: "Maison", type: "aspirateur", name: "Dyson V8 Advanced", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, 40 min d'autonomie, 2,5 kg", offers: [
+        { id: 19, category: "Maison", type: "aspirateur", name: "Dyson V8 Advanced", emoji: "🧹", checked: "25/12/2026", note: "Aspirateur balai, 40 min d'autonomie, 2,5 kg", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DXZST2JG" },
-          { merchant: "Boulanger", price: 379.28, url: "https://www.boulanger.com/ref/1201654" }
+          { merchant: "Boulanger", price: 381.64, url: "https://www.boulanger.com/ref/1201654" }
         ]},
-        { id: 20, category: "Maison", type: "aspirateur", name: "Tineco Pure One S50 Pro", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, autonomie 1 h 35", offers: [
+        { id: 20, category: "Maison", type: "aspirateur", name: "Tineco Pure One S50 Pro", emoji: "🧹", checked: "25/12/2026", note: "Aspirateur balai, autonomie 1 h 35", offers: [
           { merchant: "Boulanger", price: 399.99, url: "https://www.boulanger.com/ref/1250151" }
         ]},
-        { id: 21, category: "Maison", type: "cafe", name: "De'Longhi Magnifica S ECAM22.115.B", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur avec buse vapeur", offers: [
+        { id: 21, category: "Maison", type: "cafe", name: "De'Longhi Magnifica S ECAM22.115.B", emoji: "☕", checked: "25/12/2026", note: "Expresso broyeur avec buse vapeur", offers: [
           { merchant: "Boulanger", price: 299.99, url: "https://www.boulanger.com/ref/1240228" }
         ]},
-        { id: 22, category: "Maison", type: "cafe", name: "Philips Série 2200 EP2220/10", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur à meules céramique et mousseur à lait", offers: [
+        { id: 22, category: "Maison", type: "cafe", name: "Philips Série 2200 EP2220/10", emoji: "☕", checked: "25/12/2026", note: "Expresso broyeur à meules céramique et mousseur à lait", offers: [
           { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B07MMSHC4R" },
           { merchant: "Fnac", price: 329.99, url: "https://www.fnac.com/Expresso-avec-broyeur-a-grains-Philips-EP2220-10-Noir/a13427951/w-4" }
         ]},
-        { id: 23, category: "Maison", type: "cafe", name: "Nespresso Krups Essenza Mini", emoji: "☕", checked: "22/12/2026", note: "Machine à capsules compacte", offers: [
+        { id: 23, category: "Maison", type: "cafe", name: "Nespresso Krups Essenza Mini", emoji: "☕", checked: "25/12/2026", note: "Machine à capsules compacte", offers: [
           { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1105965" }
         ]},
-        { id: 24, category: "Maison", type: "airfryer", name: "Cosori TurboBlaze Chef Edition (6 L)", emoji: "🍳", checked: "22/12/2026", note: "Friteuse sans huile, 9 programmes, 1725 W", offers: [
+        { id: 24, category: "Maison", type: "airfryer", name: "Cosori TurboBlaze Chef Edition (6 L)", emoji: "🍳", checked: "25/12/2026", note: "Friteuse sans huile, 9 programmes, 1725 W", offers: [
           { merchant: "Boulanger", price: 109.99, url: "https://www.boulanger.com/ref/9000684677" }
         ]}
       ];
