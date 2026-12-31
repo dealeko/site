@@ -1,6 +1,5 @@
 .git
 wrangler.jsonc
-generer.js
 .wrangler
 .gitignore
 node_modules

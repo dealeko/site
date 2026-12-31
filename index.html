@@ -1,561 +1,79 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Comparez les prix High-tech et Maison chez Amazon, Fnac et Boulanger : casques, enceintes, airfryers, aspirateurs, machines à café." />
-  <link rel="canonical" href="https://dealeko.fr/" />
-  <title>Dealeko — Comparateur de prix High-tech & Maison</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='13' y='14' width='10' height='36' rx='5' fill='%23fff' opacity='.55'/%3E%3Crect x='27' y='24' width='10' height='26' rx='5' fill='%23fff' opacity='.75'/%3E%3Crect x='41' y='34' width='10' height='16' rx='5' fill='%23fff'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #071324;
-      --bg-card: #0e2038;
-      --bg-soft: #132a49;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --blue: #2563eb;
-      --border: rgba(148, 163, 184, 0.22);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0f294a 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    a { color: var(--cyan); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(10px);
-      background: rgba(7, 19, 36, 0.9);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 0; flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; }
-    .logo { width: 34px; height: 34px; flex: none; }
-    .brand-eko { color: var(--cyan); }
-    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 14px; }
-    .nav-links a { color: #cbd5e1; }
-    .btn {
-      border: 1px solid var(--border); background: var(--bg-soft); color: var(--text);
-      padding: 9px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--blue), #0284c7);
-      border-color: transparent; color: #fff;
-    }
-    .btn.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
-    .hero { padding: 40px 0 24px; text-align: center; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 50px); line-height: 1.1; }
-    .hero p { margin: 0 auto 20px; max-width: 680px; color: var(--muted); font-size: 17px; }
-    .search-box {
-      display: flex; gap: 8px; max-width: 640px; margin: 0 auto 14px;
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
-    }
-    .search-box input {
-      flex: 1; background: transparent; border: 0; color: var(--text);
-      padding: 10px 12px; font-size: 15px; outline: none;
-    }
-    .badges { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
-    .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 26px 0 12px; flex-wrap: wrap; }
-    .section-title h2 { margin: 0; font-size: 24px; }
-    .cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .cat-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; cursor: pointer; text-align: left; color: var(--text);
-    }
-    .cat-card.selected { border-color: var(--cyan); background: #102a4c; }
-    .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .notice {
-      background: rgba(34, 211, 238, 0.08); border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: 12px; padding: 11px 14px; font-size: 13px; color: #cbd5e1; margin-bottom: 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
-      min-height: 120px;
-    }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tag { font-size: 12px; color: var(--cyan); background: rgba(34,211,238,.12); padding: 3px 9px; border-radius: 999px; }
-    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
-    .icon-btn.is-on { border-color: var(--cyan); color: var(--cyan); }
-    .card-visual { position: relative; background: var(--bg-soft); border-radius: 12px; height: 130px; display: flex; align-items: center; justify-content: center; }
-    .card-visual svg { height: 100px; width: auto; }
-    .card-visual span { position: absolute; right: 8px; bottom: 5px; font-size: 10px; color: var(--muted); }
-    .card h3 a { color: inherit; text-decoration: none; }
-    .card h3 a:hover { color: var(--cyan); }
-    .card h3 { margin: 0; font-size: 17px; }
-    .note { margin: 0; color: var(--muted); font-size: 13px; }
-    .price-best { font-size: 20px; font-weight: 800; color: #fff; }
-    .offers { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
-    .offer-row {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--bg-soft); padding: 8px 10px; border-radius: 9px; font-size: 13px;
-    }
-    .compare-bar {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      background: #0b1c33; border: 1px solid var(--cyan); border-radius: 14px;
-      padding: 10px 16px; display: none; gap: 12px; align-items: center; z-index: 30;
-      box-shadow: 0 12px 30px rgba(0,0,0,.45);
-    }
-    .compare-bar.show { display: flex; }
-    dialog {
-      max-width: 820px; width: calc(100% - 24px); background: var(--bg-card);
-      color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-    }
-    dialog::backdrop { background: rgba(0,0,0,.65); }
-    .compare-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    .compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; }
-    footer { margin-top: 56px; border-top: 1px solid var(--border); padding: 24px 0 44px; color: var(--muted); font-size: 13px; }
-    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
-    @media (max-width: 640px) {
-      .nav { padding-left: 16px; padding-right: 16px; flex-wrap: wrap; gap: 8px; }
-      .nav-links { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 8px; font-size: 13px; white-space: nowrap; }
-      .nav-links a[data-doc="concept"] { display: none; }
-      .nav-links .btn { padding: 6px 10px; font-size: 13px; }
-      .search-box .btn { white-space: nowrap; flex: none; padding-left: 12px; padding-right: 12px; font-size: 13px; }
-      .search-box input { min-width: 0; width: 100%; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#top"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#g)"/><rect x="13" y="14" width="10" height="36" rx="5" fill="#fff" opacity=".55"/><rect x="27" y="24" width="10" height="26" rx="5" fill="#fff" opacity=".75"/><rect x="41" y="34" width="10" height="16" rx="5" fill="#fff"/></svg><span>Deal<span class="brand-eko">eko</span></span></a>
-      <nav class="nav-links">
-        <a href="#categories">Catégories</a>
-        <a href="#offers">Les offres</a>
-        <a href="#" data-doc="guide">Guides</a>
-        <a href="#" data-doc="concept">Notre concept</a>
-        <button class="btn btn-primary" id="fav-filter-btn" type="button">♡ Favoris (<span id="fav-count">0</span>)</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container" id="top">
-    <section class="hero">
-      <h1>Le bon prix.</h1>
-      <p>Comparez les meilleures références High-tech et Maison chez les principaux marchands français, au même endroit.</p>
-      <form class="search-box" id="search-form">
-        <input id="search-input" type="search" placeholder="Sony, JBL, café..." aria-label="Rechercher un produit" />
-        <button class="btn btn-primary" type="submit">Rechercher →</button>
-      </form>
-      <div class="badges">
-        <span>✦ Sélection vérifiée</span>
-        <span>↘ Comparaison multi-marchands</span>
-        <span>♡ Favoris enregistrés</span>
-      </div>
-    </section>
-
-    <section id="categories">
-      <div class="section-title">
-        <h2>Explorer les catégories</h2>
-        <a href="#offers" id="see-all-link">Voir toutes les offres ↓</a>
-      </div>
-      <div class="cats">
-        <button class="cat-card selected" data-cat="all" type="button">
-          <strong>Tout voir</strong><br /><span class="note">24 produits</span>
-        </button>
-        <button class="cat-card" data-cat="High-tech" type="button">
-          <strong>High-tech</strong><br /><span class="note">Casques, écouteurs, enceintes</span>
-        </button>
-        <button class="cat-card" data-cat="Maison" type="button">
-          <strong>Maison</strong><br /><span class="note">Cuisine, café, aspirateurs</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="offers">
-      <div class="section-title">
-        <h2>Les offres sélectionnées</h2>
-        <div class="toolbar">
-          <button class="btn active" data-filter="all" type="button">Tous</button>
-          <button class="btn" data-filter="High-tech" type="button">High-tech</button>
-          <button class="btn" data-filter="Maison" type="button">Maison</button>
-          <button class="btn" data-filter="favs" type="button">Mes favoris</button>
-        </div>
-      </div>
-
-      <div class="notice">
-        ℹ Les prix affichés sont relevés régulièrement et peuvent évoluer selon les promotions et stocks des marchands. Dealeko ne touche actuellement aucune commission sur ces liens.<br />📘 Guide : <a href="/guides/airfryer-4-personnes" style="color:var(--cyan)">Quel airfryer pour 4 personnes ?</a>
-      </div>
-
-      <div class="grid" id="products-grid"></div>
-    </section>
-  </main>
-
-  <div class="compare-bar" id="compare-bar">
-    <span id="compare-label">Comparer les produits (0/3)</span>
-    <button class="btn btn-primary" id="open-compare-btn" type="button">Comparer côte à côte</button>
-    <button class="btn" id="clear-compare-btn" type="button">Effacer</button>
-  </div>
-
-  <dialog id="info-dialog">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-      <h3 id="dialog-title" style="margin:0;"></h3>
-      <button class="btn" id="close-dialog-btn" type="button">Fermer</button>
-    </div>
-    <div id="dialog-body" style="margin-top:12px;"></div>
-  </dialog>
-
-  <footer>
-    <div class="container">
-      <div class="footer-links">
-        <a href="#" data-doc="mentions">Mentions légales</a>
-        <a href="#" data-doc="cgu">CGU</a>
-        <a href="#" data-doc="privacy">Confidentialité</a>
-        <a href="#" data-doc="guide">Guide d'achat</a>
-        <a href="/guides/airfryer-4-personnes">Quel airfryer pour 4 personnes ?</a>
-      </div>
-      <div>Dealeko (dealeko.fr) — Comparateur indépendant High-tech & Maison.</div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const PRODUCTS = [
-        { id: 1, category: "High-tech", type: "casque", name: "Sony WH-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active de référence, autonomie 30 h", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B09XS7JWHH" },
-          { merchant: "Fnac", price: 269.99, url: "https://www.fnac.com/Casque-audio-a-reduction-de-bruit-Bluetooth-Sony-WH1000XM5-Noir/a16864769/w-4" },
-          { merchant: "Boulanger", price: 269.99, url: "https://www.boulanger.com/ref/1178789" }
-        ]},
-        { id: 2, category: "High-tech", type: "casque", name: "Sony WH-CH720N", emoji: "🎧", checked: "22/12/2026", note: "Léger (192 g), ANC et multipoint Bluetooth", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BS1QCFHX" },
-          { merchant: "Fnac", price: 55.99, url: "https://www.fnac.com/Casque-audio-sans-fil-SONY-Bluetooth-a-reduction-de-bruit-WH-CH720N-Noir/a17689644/w-4" }
-        ]},
-        { id: 3, category: "High-tech", type: "casque", name: "Bose QuietComfort Headphones", emoji: "🎧", checked: "22/12/2026", note: "Confort durable et isolation équilibrée", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CCZ26B5V" },
-          { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/Casque-circum-aural-sans-fil-Bluetooth-Bose-QuietComfort-a-reduction-de-bruit-Noir/a18438844/w-4" },
-          { merchant: "Boulanger", price: 289.99, url: "https://www.boulanger.com/ref/1205181" }
-        ]},
-        { id: 4, category: "High-tech", type: "casque", name: "JBL Tune 720BT", emoji: "🎧", checked: "22/12/2026", note: "Jusqu'à 76 h d'autonomie, son JBL Pure Bass", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BWVQKSSY" },
-          { merchant: "Fnac", price: 49.99, url: "https://www.fnac.com/Casque-arceau-circum-aural-sans-fil-Bluetooth-JBL-Tune-720BT-Noir/a17754086/w-4" },
-          { merchant: "Boulanger", price: 61.76, url: "https://www.boulanger.com/ref/1189078" }
-        ]},
-        { id: 5, category: "High-tech", type: "casque", name: "JBL Live 770NC", emoji: "🎧", checked: "22/12/2026", note: "ANC adaptative et audio spatial", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CJZPYV8Q" }
-        ]},
-        { id: 6, category: "High-tech", type: "casque", name: "Sony WH-CH520", emoji: "🎧", checked: "22/12/2026", note: "Format supra-aural compact, 50 h d'autonomie", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0BVQ1GL18" },
-          { merchant: "Fnac", price: 25.99, url: "https://www.fnac.com/Casque-arceau-sans-fil-Bluetooth-Multipoint-Sony-WHCH520-Noir/a17689640/w-4" },
-          { merchant: "Boulanger", price: 34.99, url: "https://www.boulanger.com/ref/1187808" }
-        ]},
-        { id: 7, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA332/00 (6,2 L)", emoji: "🍳", checked: "22/12/2026", note: "Fenêtre de cuisson éclairée et technologie RapidAir", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DT9RV287" },
-          { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/ref/1218701" }
-        ]},
-        { id: 8, category: "Maison", type: "airfryer", name: "Philips Airfryer Série 3000 NA352/00 (9 L)", emoji: "🍳", checked: "22/12/2026", note: "Double panier 3 L + 6 L pour familles", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0D4ZCRPKL" },
-          { merchant: "Boulanger", price: 199.99, url: "https://www.boulanger.com/ref/1203629" }
-        ]},
-        { id: 9, category: "Maison", type: "airfryer", name: "Ninja Foodi MAX Dual Zone AF400EU (9,5 L)", emoji: "🍳", checked: "22/12/2026", note: "2 tiroirs indépendants avec fonction SYNC", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B09DGBJN2C" },
-          { merchant: "Boulanger", price: null, url: "https://www.boulanger.com/resultats?tr=Ninja+AF400EU" }
-        ]},
-        { id: 10, category: "Maison", type: "airfryer", name: "Ninja Double Stack XL SL400EU (9,5 L)", emoji: "🍳", checked: "22/12/2026", note: "2 tiroirs superposés gain de place sur plan de travail", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0CZPJ1HFP" },
-          { merchant: "Boulanger", price: 179.99, url: "https://www.boulanger.com/ref/1205642" },
-          { merchant: "Fnac", price: 179.99, url: "https://www.fnac.com/Friteuse-Ninja-Double-Stack-DualZone-SL400EU-2470-W-Noir-et-Gris/a20266262/w-4" }
-        ]},
-        { id: 11, category: "Maison", type: "airfryer", name: "Moulinex Dual Easy Fry & Grill EZ905 (8,3 L)", emoji: "🍳", checked: "22/12/2026", note: "Double tiroir + fonction grill", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DDC84KLC" },
-          { merchant: "Boulanger", price: 139.99, url: "https://www.boulanger.com/ref/1197129" },
-          { merchant: "Fnac", price: 139.99, url: "https://www.fnac.com/Moulinex-friteuse-a-air-Dual-Easy-Fry-et-Grill-Inox-2-tiroirs-EZ905D20/a18524181/w-4" }
-        ]},
-        { id: 12, category: "Maison", type: "airfryer", name: "Cosori Dual Blaze Chef Edition (6,4 L)", emoji: "🍳", checked: "22/12/2026", note: "Double résistance haut/bas sans retournement", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/s?k=Cosori+Dual+Blaze" },
-          { merchant: "Boulanger", price: null, url: "https://www.boulanger.com/resultats?tr=Cosori+Dual+Blaze" }
-        ]},
-        { id: 13, category: "High-tech", type: "enceinte", name: "JBL Flip 7", emoji: "🔊", checked: "22/12/2026", note: "Enceinte portable étanche, autonomie 16 h", offers: [
-          { merchant: "Fnac", price: 99.99, url: "https://www.fnac.com/Enceinte-portable-etanche-sans-fil-Bluetooth-JBL-Flip-7-Noir/a21336199/w-4" },
-          { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1218032" }
-        ]},
-        { id: 14, category: "High-tech", type: "enceinte", name: "JBL Charge 6", emoji: "🔊", checked: "22/12/2026", note: "Enceinte Bluetooth, autonomie 28 h", offers: [
-          { merchant: "Fnac", price: 129.99, url: "https://www.fnac.com/Enceinte-sans-fil-JBL-Charge-6-Bluetooth-Noir/a21336209/w-4" },
-          { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1218045" }
-        ]},
-        { id: 15, category: "High-tech", type: "enceinte", name: "Sony ULT Field 1", emoji: "🔊", checked: "22/12/2026", note: "Enceinte compacte étanche, autonomie 12 h", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0D6WFH1TT" },
-          { merchant: "Fnac", price: 69.99, url: "https://www.fnac.com/Enceinte-portable-sans-fil-Sony-Bluetooth-ULT-Field-1-Noir/a19922200/w-4" },
-          { merchant: "Boulanger", price: 69.99, url: "https://www.boulanger.com/ref/1203647" }
-        ]},
-        { id: 16, category: "High-tech", type: "ecouteurs", name: "Apple AirPods 4 avec réduction de bruit", emoji: "🎧", checked: "22/12/2026", note: "Réduction de bruit active, jusqu'à 30 h d'autonomie", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DGHYDYJL" },
-          { merchant: "Boulanger", price: 129.00, url: "https://www.boulanger.com/ref/1212702" }
-        ]},
-        { id: 17, category: "High-tech", type: "ecouteurs", name: "Sony WF-1000XM5", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 36 h", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0C4TLFZSZ" },
-          { merchant: "Fnac", price: 199.99, url: "https://www.fnac.com/Ecouteurs-intra-auriculaires-sans-fil-Sony-WF-1000XM5-a-reduction-de-bruit-Noir/a18240997/w-4" },
-          { merchant: "Boulanger", price: 129.99, url: "https://www.boulanger.com/ref/1192702" }
-        ]},
-        { id: 18, category: "High-tech", type: "ecouteurs", name: "Samsung Galaxy Buds3 FE", emoji: "🎧", checked: "22/12/2026", note: "Écouteurs à réduction de bruit, autonomie 30 h", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0FWDYN3FV" },
-          { merchant: "Fnac", price: 149.99, url: "https://www.fnac.com/Ecouteurs-Samsung-Galaxy-Buds3-FE-Bluetooth-avec-reduction-active-du-bruit-Noir/a21919578/w-4" },
-          { merchant: "Boulanger", price: 149.99, url: "https://www.boulanger.com/ref/1227292" }
-        ]},
-        { id: 19, category: "Maison", type: "aspirateur", name: "Dyson V8 Advanced", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, 40 min d'autonomie, 2,5 kg", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B0DXZST2JG" },
-          { merchant: "Boulanger", price: 379.28, url: "https://www.boulanger.com/ref/1201654" }
-        ]},
-        { id: 20, category: "Maison", type: "aspirateur", name: "Tineco Pure One S50 Pro", emoji: "🧹", checked: "22/12/2026", note: "Aspirateur balai, autonomie 1 h 35", offers: [
-          { merchant: "Boulanger", price: 399.99, url: "https://www.boulanger.com/ref/1250151" }
-        ]},
-        { id: 21, category: "Maison", type: "cafe", name: "De'Longhi Magnifica S ECAM22.115.B", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur avec buse vapeur", offers: [
-          { merchant: "Boulanger", price: 299.99, url: "https://www.boulanger.com/ref/1240228" }
-        ]},
-        { id: 22, category: "Maison", type: "cafe", name: "Philips Série 2200 EP2220/10", emoji: "☕", checked: "22/12/2026", note: "Expresso broyeur à meules céramique et mousseur à lait", offers: [
-          { merchant: "Amazon", price: null, url: "https://www.amazon.fr/dp/B07MMSHC4R" },
-          { merchant: "Fnac", price: 329.99, url: "https://www.fnac.com/Expresso-avec-broyeur-a-grains-Philips-EP2220-10-Noir/a13427951/w-4" }
-        ]},
-        { id: 23, category: "Maison", type: "cafe", name: "Nespresso Krups Essenza Mini", emoji: "☕", checked: "22/12/2026", note: "Machine à capsules compacte", offers: [
-          { merchant: "Boulanger", price: 99.99, url: "https://www.boulanger.com/ref/1105965" }
-        ]},
-        { id: 24, category: "Maison", type: "airfryer", name: "Cosori TurboBlaze Chef Edition (6 L)", emoji: "🍳", checked: "22/12/2026", note: "Friteuse sans huile, 9 programmes, 1725 W", offers: [
-          { merchant: "Boulanger", price: 109.99, url: "https://www.boulanger.com/ref/9000684677" }
-        ]}
-      ];
-
-      const VISUELS = {
-        casque: '<path d="M30 56V44a30 30 0 0 1 60 0v12" fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/><rect x="22" y="48" width="18" height="30" rx="9" fill="#2563eb"/><rect x="80" y="48" width="18" height="30" rx="9" fill="#2563eb"/>',
-        ecouteurs: '<circle cx="42" cy="32" r="14" fill="#2563eb"/><rect x="42" y="36" width="10" height="42" rx="5" fill="#2563eb"/><circle cx="78" cy="32" r="14" fill="#2563eb"/><rect x="68" y="36" width="10" height="42" rx="5" fill="#2563eb"/><circle cx="40" cy="30" r="5" fill="#22d3ee"/><circle cx="80" cy="30" r="5" fill="#22d3ee"/>',
-        enceinte: '<rect x="14" y="26" width="92" height="44" rx="22" fill="#2563eb"/><circle cx="38" cy="48" r="13" fill="none" stroke="#22d3ee" stroke-width="5"/><circle cx="82" cy="48" r="13" fill="none" stroke="#22d3ee" stroke-width="5"/><path d="M50 26c0-12 20-12 20 0" fill="none" stroke="#22d3ee" stroke-width="4"/>',
-        airfryer: '<rect x="30" y="10" width="60" height="72" rx="16" fill="#2563eb"/><circle cx="60" cy="27" r="8" fill="none" stroke="#22d3ee" stroke-width="4"/><rect x="38" y="46" width="44" height="28" rx="7" fill="#132a49"/><rect x="50" y="53" width="20" height="6" rx="3" fill="#22d3ee"/>',
-        aspirateur: '<path d="M76 8 48 72" stroke="#22d3ee" stroke-width="6" stroke-linecap="round"/><rect x="64" y="14" width="22" height="30" rx="10" transform="rotate(24 75 29)" fill="#2563eb"/><rect x="24" y="70" width="46" height="13" rx="6" fill="#2563eb"/>',
-        cafe: '<rect x="28" y="10" width="64" height="20" rx="7" fill="#2563eb"/><rect x="70" y="28" width="22" height="46" fill="#2563eb"/><rect x="26" y="72" width="68" height="10" rx="5" fill="#2563eb"/><rect x="42" y="30" width="14" height="9" fill="#22d3ee"/><path d="M36 50h26v10a13 13 0 0 1-26 0z" fill="#22d3ee"/><path d="M62 53h4a5 5 0 0 1 0 11h-5" fill="none" stroke="#22d3ee" stroke-width="3"/>'
-      };
-      const visuel = p => `<div class="card-visual"><svg viewBox="0 0 120 90" aria-hidden="true">${VISUELS[p.type] || ""}</svg><span>Illustration</span></div>`;
-
-      const STORAGE_FAVS = "dealeko_favs_v1";
-      let favIds = [];
-      try {
-        favIds = JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]");
-        if (!Array.isArray(favIds)) favIds = [];
-      } catch (_) {
-        favIds = [];
-      }
-
-      let compareIds = [];
-      let activeFilter = "all";
-      let searchQuery = "";
-
-      const gridEl = document.getElementById("products-grid");
-      const favCountEl = document.getElementById("fav-count");
-      const compareBarEl = document.getElementById("compare-bar");
-      const compareLabelEl = document.getElementById("compare-label");
-      const dialogEl = document.getElementById("info-dialog");
-      const dialogTitleEl = document.getElementById("dialog-title");
-      const dialogBodyEl = document.getElementById("dialog-body");
-
-      const slug = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-
-      function fmtPrice(v) {
-        if (v === null) return "Voir le prix";
-        return Number(v).toFixed(2).replace(".", ",") + " €";
-      }
-
-      function saveFavs() {
-        try { localStorage.setItem(STORAGE_FAVS, JSON.stringify(favIds)); } catch (_) {}
-        if (favCountEl) favCountEl.textContent = String(favIds.length);
-      }
-
-      function updateCompareBar() {
-        if (!compareLabelEl || !compareBarEl) return;
-        compareLabelEl.textContent = `Comparer les produits (${compareIds.length}/3)`;
-        compareBarEl.classList.toggle("show", compareIds.length > 0);
-      }
-
-      function setFilter(filter) {
-        activeFilter = filter;
-        document.querySelectorAll("[data-filter]").forEach(btn => {
-          btn.classList.toggle("active", btn.dataset.filter === filter);
-        });
-        document.querySelectorAll(".cat-card").forEach(card => {
-          const cat = card.dataset.cat;
-          card.classList.toggle("selected", (filter === "all" && cat === "all") || cat === filter);
-        });
-        render();
-      }
-
-      function render() {
-        if (!gridEl) return;
-        if (!Array.isArray(PRODUCTS) || PRODUCTS.length === 0) {
-          gridEl.innerHTML = `<div class="notice" style="grid-column:1/-1;">Catalogue indisponible.</div>`;
-          return;
-        }
-
-        const q = searchQuery.trim().toLowerCase();
-        const filtered = PRODUCTS.filter(p => {
-          if (activeFilter === "High-tech" && p.category !== "High-tech") return false;
-          if (activeFilter === "Maison" && p.category !== "Maison") return false;
-          if (activeFilter === "favs" && !favIds.includes(p.id)) return false;
-          if (!q) return true;
-          return (
-            p.name.toLowerCase().includes(q) ||
-            p.category.toLowerCase().includes(q) ||
-            p.note.toLowerCase().includes(q) ||
-            p.offers.some(o => o.merchant.toLowerCase().includes(q))
-          );
-        });
-
-        if (!filtered.length) {
-          gridEl.innerHTML = `<div class="notice" style="grid-column:1/-1;">Aucun produit ne correspond à votre sélection.</div>`;
-          return;
-        }
-
-        gridEl.innerHTML = filtered.map(p => {
-          const sorted = [...p.offers].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
-          const best = sorted[0];
-          const isFav = favIds.includes(p.id);
-          const isCmp = compareIds.includes(p.id);
-          return `
-            <article class="card">
-              <div class="card-top">
-                <span class="tag">${p.category}</span>
-                <div style="display:flex;gap:6px;">
-                  <button class="icon-btn ${isFav ? "is-on" : ""}" type="button" data-fav="${p.id}" title="Favori">${isFav ? "♥" : "♡"}</button>
-                  <button class="icon-btn ${isCmp ? "is-on" : ""}" type="button" data-cmp="${p.id}">${isCmp ? "✓ Comparé" : "+ Comparer"}</button>
-                </div>
-              </div>
-              ${visuel(p)}
-              <h3><a href="/produits/${slug(p.name)}">${p.name}</a></h3>
-              <p class="note">${p.note}</p>
-              <div class="price-best">${best.price === null ? "Prix chez le marchand" : `Dès ${fmtPrice(best.price)} <span class="note" style="font-weight:400;">(relevé le ${p.checked})</span>`}</div>
-              <div class="offers">
-                ${sorted.map(o => `
-                  <div class="offer-row">
-                    <span>${o.merchant}${o.price === null ? "" : ` — <strong>${fmtPrice(o.price)}</strong>`}</span>
-                    <a href="${o.url}" target="_blank" rel="nofollow sponsored noopener">${o.price === null ? "Voir le prix →" : "Voir →"}</a>
-                  </div>
-                `).join("")}
-              </div>
-            </article>
-          `;
-        }).join("");
-      }
-
-      gridEl.addEventListener("click", e => {
-        const favBtn = e.target.closest("[data-fav]");
-        if (favBtn) {
-          const id = Number(favBtn.dataset.fav);
-          favIds = favIds.includes(id) ? favIds.filter(x => x !== id) : [...favIds, id];
-          saveFavs();
-          render();
-          return;
-        }
-        const cmpBtn = e.target.closest("[data-cmp]");
-        if (cmpBtn) {
-          const id = Number(cmpBtn.dataset.cmp);
-          if (compareIds.includes(id)) {
-            compareIds = compareIds.filter(x => x !== id);
-          } else {
-            if (compareIds.length >= 3) {
-              alert("Vous pouvez comparer jusqu'à 3 produits maximum.");
-              return;
-            }
-            compareIds = [...compareIds, id];
-          }
-          updateCompareBar();
-          render();
-        }
-      });
-
-      const docs = {
-        guide: {
-          title: "Guide d'achat Dealeko",
-          html: "<p><strong>Casques Bluetooth :</strong> privilégiez l'ANC si vous voyagez souvent, ou un modèle léger à grande autonomie pour le bureau.</p><p><strong>Airfryers :</strong> comptez 6 L+ pour 3 à 4 personnes, et double cuve si vous préparez accompagnement + plat en même temps.</p><p><strong>Café :</strong> un broyeur à grains coûte plus cher à l'achat ; les capsules prennent moins de place.</p><p><strong>Aspirateurs balais :</strong> comparez l'autonomie et le poids.</p>"
-        },
-        concept: {
-          title: "Notre concept",
-          html: "<p>Dealeko centralise les offres publiques des marchands français (Amazon, Fnac, Boulanger) pour comparer rapidement les prix sans parcourir dix onglets.</p>"
-        },
-        mentions: {
-          title: "Mentions légales",
-          html: "<p><strong>Éditeur :</strong> Dealeko (dealeko.fr), site édité à titre non professionnel.</p><p><strong>Contact :</strong> <a href='mailto:contact@dealeko.fr'>contact@dealeko.fr</a></p><p><strong>Hébergeur :</strong> Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, États-Unis (cloudflare.com).</p>"
-        },
-        cgu: {
-          title: "Conditions Générales d'Utilisation",
-          html: "<p>Les prix et disponibilités sont fournis à titre indicatif et restent soumis aux conditions finales du marchand sélectionné.</p>"
-        },
-        privacy: {
-          title: "Politique de confidentialité",
-          html: "<p>Vos favoris sont enregistrés localement dans votre navigateur (<code>localStorage</code>). Aucun cookie publicitaire tiers n'est déposé par ce fichier.</p>"
-        }
-      };
-
-      document.querySelectorAll("[data-doc]").forEach(el => {
-        el.addEventListener("click", e => {
-          e.preventDefault();
-          const doc = docs[el.dataset.doc];
-          if (!doc) return;
-          dialogTitleEl.textContent = doc.title;
-          dialogBodyEl.innerHTML = doc.html;
-          if (typeof dialogEl.showModal === "function") dialogEl.showModal();
-        });
-      });
-
-      document.getElementById("close-dialog-btn").addEventListener("click", () => dialogEl.close());
-      document.getElementById("search-form").addEventListener("submit", e => {
-        e.preventDefault();
-        searchQuery = document.getElementById("search-input").value;
-        setFilter("all");
-        document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
-      });
-      document.getElementById("search-input").addEventListener("input", e => {
-        searchQuery = e.target.value;
-        render();
-      });
-      document.querySelectorAll("[data-filter]").forEach(btn => {
-        btn.addEventListener("click", () => setFilter(btn.dataset.filter));
-      });
-      document.querySelectorAll(".cat-card").forEach(card => {
-        card.addEventListener("click", () => {
-          setFilter(card.dataset.cat);
-          document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
-        });
-      });
-      document.getElementById("see-all-link").addEventListener("click", () => setFilter("all"));
-      document.getElementById("fav-filter-btn").addEventListener("click", () => {
-        setFilter("favs");
-        document.getElementById("offers").scrollIntoView({ behavior: "smooth" });
-      });
-      document.getElementById("clear-compare-btn").addEventListener("click", () => {
-        compareIds = [];
-        updateCompareBar();
-        render();
-      });
-      document.getElementById("open-compare-btn").addEventListener("click", () => {
-        const items = compareIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-        if (!items.length) return;
-        const row = (label, fn) => `<tr><th>${label}</th>${items.map(p => `<td>${fn(p)}</td>`).join("")}</tr>`;
-        dialogTitleEl.textContent = "Comparaison";
-        dialogBodyEl.innerHTML = `<div style="overflow-x:auto"><table class="compare-table">
-          ${row("Produit", p => p.name)}
-          ${row("Catégorie", p => p.category)}
-          ${row("Points clés", p => p.note)}
-          ${row("Meilleur prix", p => fmtPrice(p.offers.some(o => o.price !== null) ? Math.min(...p.offers.filter(o => o.price !== null).map(o => o.price)) : null))}
-          ${row("Offres", p => p.offers.map(o => `<a href="${o.url}" target="_blank" rel="nofollow sponsored noopener">${o.merchant} : ${fmtPrice(o.price)}</a>`).join("<br>"))}
-        </table></div>`;
-        if (typeof dialogEl.showModal === "function") dialogEl.showModal();
-      });
-
-      saveFavs();
-      updateCompareBar();
-      render();
-    })();
-  </script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dealeko, atelier laser</title>
+<meta name="claude:search" content="Site vitrine d'un atelier de découpe et gravure laser, en français. On y parcourt une galerie de créations en bois, ardoise, cuir et métal, filtrée par matière, avec une fiche pour chaque pièce et les dessins d'origine. Grand fond bleu laser, photos détourées, titres au pochoir. Portfolio, galerie d'artisan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Créations découpées et gravées à la maison avec une xTool M2.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--laser:#2036f5;--nuit:#101a86;--bois:#ecc48c;--brule:#34190b;--rose:#ff4d94}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--brule);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nom{font-family:"Big Shoulders Stencil","Big Shoulders Stencil Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(34px,5vw,46px)}h3{font-size:27px}p{margin:0;max-width:60ch}
+a{color:inherit}svg,img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px,calc(50vw - 620px))}
+.bleu{background:var(--laser);color:#fff}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:14px!important}
+.nom{font-size:30px;text-decoration:none}
+nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+#haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center;padding-top:8px}
+#haut p{margin:18px 0 26px;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rose);color:var(--brule);font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+#scene{justify-self:center;width:auto;height:auto;max-height:620px;filter:drop-shadow(-12px 16px 0 #101a86)}
+.tete{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+#filtres{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;color:inherit;cursor:pointer}
+#filtres button{padding:0 16px;border:2px solid var(--brule);border-radius:4px;background:none}
+#filtres [aria-pressed=true]{background:var(--brule);color:#fff}
+#note{margin-top:14px;font-size:15px}
+#galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 24px;margin-top:28px}
+#galerie button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:400}
+.vue{overflow:hidden;border-radius:6px;aspect-ratio:1;background:#f6e3c5;padding:9%}
+.vue>*{width:100%;height:100%;object-fit:contain;filter:drop-shadow(-5px 8px 5px #34190b66);transition:transform .35s}
+#galerie button:hover .vue>*{transform:scale(1.04)}
+#galerie h3{margin:14px 0 2px}
+.bois{background:var(--bois)}
+.trois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;margin-top:30px}
+.trois img{height:clamp(260px,40vw,460px);width:100%;object-fit:contain;margin-bottom:20px}#planche{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(44%,210px),1fr));gap:30px 26px;margin-top:28px}#planche button{padding:0;border:0;background:none;font-weight:600}#planche img{width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:12px}#fvue{display:flex;gap:5%;padding:5%;aspect-ratio:auto;height:min(56dvh,480px)}#fvue img{flex:1 1 0;width:0}.trois p{margin-top:6px}
+#contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5vw;align-items:center}
+#contact p{margin:14px 0 22px}
+footer{background:var(--nuit);color:#fff;font-size:15px;padding-block:26px!important}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+dialog{width:min(760px,calc(100vw - 32px));max-height:92dvh;padding:0;border:0;border-radius:8px;color:var(--brule);background:#fff}
+dialog::backdrop{background:#101a86d9}dialog .vue{border-radius:0}dialog div+div{padding:22px}dialog p{margin:8px 0 18px}
+#fermer{padding:0 18px;border:0;border-radius:4px;background:var(--brule);color:#fff}
+@media(max-width:640px){#haut,#contact,.trois{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="band bleu"><a class="nom" href="#haut" data-nom>Dealeko</a><nav><a href="#creations">Créations</a><a href="#dessins">Dessins</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="haut" class="band bleu"><div><h1>Votre nom, gravé au laser</h1><p>Boules de Noël, ardoises, porte-clés : je découpe et je grave à la maison avec ma xTool M2. Voici ce qui sort de l'atelier.</p><a class="btn" href="#creations">Voir les créations</a></div><img id="scene" src="photos/mael.webp" width="880" height="1000" alt="Boule de Noël en bois découpé au prénom de Maël, avec un tracteur et des sapins"></section>
+<section id="creations" class="band"><div class="tete"><h2>Les créations</h2><div id="filtres" role="group" aria-label="Filtrer par matière"></div></div><div id="galerie"></div></section>
+<section id="etapes" class="band bois"><h2>Du dessin à la pièce</h2><div class="trois"><div><img src="photos/dessin-mael.webp" alt="Dessin au trait de la boule Maël"><h3>Le dessin</h3><p>Tout part d'un motif en noir et blanc. Le noir guide le laser, avec le prénom au centre.</p></div><div><img src="photos/mael.webp" alt="La même boule, découpée et gravée dans le bois"><h3>La pièce</h3><p>Le laser grave les détails du tracteur en brunissant le bois, puis découpe les jours et le contour.</p></div></div></section>
+<section id="dessins" class="band"><h2>Les dessins</h2><p>Des motifs préparés pour le bois et l'ardoise.</p><div id="planche"></div></section>
+<section id="contact" class="band bleu"><div><h2>Une pièce vous plaît&nbsp;?</h2><p id="ctexte"></p><a class="btn" id="clien" hidden></a></div><div id="plaque"></div></section>
+</main>
+<footer class="band"><details><summary>Mentions légales</summary><p>Site personnel présentant des créations, sans vente en ligne. Hébergement : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. xTool est une marque de son propriétaire ; ce site n'est pas affilié à xTool.</p></details></footer>
+<dialog id="fiche" aria-labelledby="ftitre"><div class="vue" id="fvue"></div><div><h3 id="ftitre"></h3><p id="ftexte"></p><button id="fermer">Fermer</button></div></dialog>
+<script src="creations.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),A=window.ATELIER;
+const img=(u,t)=>{const i=new Image;i.src=u;i.alt=t;i.loading='lazy';return i};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const ouvre=(t,x,p,d)=>{$('fvue').replaceChildren(...[img(p,t),d&&img(d,'Dessin d\'origine')].filter(Boolean));$('ftitre').textContent=t;$('ftexte').textContent=x;$('fiche').showModal()};
+let f='Tout';
+const liste=()=>{
+  $('filtres').replaceChildren(...['Tout',...new Set(A.creations.map(c=>c.matiere))].map(n=>{const b=el('button',n);b.setAttribute('aria-pressed',n===f);b.onclick=()=>{f=n;liste();[...$('filtres').children].find(x=>x.textContent===n).focus()};return b}));
+  $('galerie').replaceChildren(...A.creations.filter(c=>f==='Tout'||c.matiere===f).map(c=>{const b=document.createElement('button'),v=document.createElement('div');v.className='vue';v.append(img(c.photo,''));b.append(v,el('h3',c.titre),el('span',c.matiere));b.onclick=()=>{ouvre(c.titre,c.texte,c.photo,c.dessin)};return b}));
+};
+liste();
+$('planche').replaceChildren(...A.dessins.map(c=>{const b=document.createElement('button');b.append(img(c.image,''),el('span',c.titre));b.onclick=()=>ouvre(c.titre,'Dessin prêt à graver ou à découper.',c.image);return b}));
+$('fermer').onclick=()=>$('fiche').close();$('fiche').onclick=e=>{if(e.target===$('fiche'))$('fiche').close()};
+$('plaque').innerHTML=`<svg viewBox="0 0 400 230" aria-hidden="true"><rect x="8" y="26" width="376" height="196" rx="16" fill="#101a86"/><rect x="18" y="10" width="376" height="196" rx="16" fill="#ecc48c" stroke="#34190b" stroke-width="4"/><path d="M40 56c90-18 220 14 332-6M34 104c120 18 230-20 344 4M40 164c110-20 210 14 334-4" fill="none" stroke="#d9a15f" stroke-width="4"/><circle cx="44" cy="36" r="8" fill="#2036f5"/><circle cx="368" cy="36" r="8" fill="#2036f5"/><text x="206" y="138" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="'Big Shoulders Stencil','Big Shoulders Stencil Display',Impact,sans-serif" font-weight="800" font-size="88" fill="#34190b"></text></svg>`;
+$('plaque').querySelector('text').textContent=A.nom;document.querySelector('[data-nom]').textContent=A.nom;
+$('ctexte').textContent=A.contact?"Une question sur une création, une idée à partager ? Écrivez-moi.":"L'adresse pour m'écrire arrive bientôt.";
+if(A.contact){$('clien').hidden=false;$('clien').textContent=A.contact.replace(/^https?:\/\//,'');$('clien').href=A.contact.includes('://')?A.contact:'mailto:'+A.contact}
+}
+</script></body></html>
