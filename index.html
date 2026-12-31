@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Dealeko, atelier laser</title>
-<meta name="claude:search" content="Site vitrine d'un atelier de découpe et gravure laser, en français. On y parcourt une galerie de créations en bois, ardoise, cuir et métal, filtrée par matière, avec une fiche pour chaque pièce et les dessins d'origine. Grand fond bleu laser, photos détourées, titres au pochoir. Portfolio, galerie d'artisan.">
+<meta name="claude:search" content="Site vitrine d'un atelier de découpe et gravure laser, en français. On y parcourt une galerie de créations en bois, ardoise, cuir et métal, filtrée par matière, avec une fiche pour chaque pièce et les dessins d'origine. Grand fond gris ardoise, photos détourées, titres au pochoir. Portfolio, galerie d'artisan.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Créations découpées et gravées à la maison avec une xTool M2.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{--laser:#2036f5;--nuit:#101a86;--bois:#ecc48c;--brule:#34190b;--rose:#ff4d94}
+:root{--ardoise:#3b4449;--nuit:#20272b;--bois:#ecc48c;--brule:#34190b;--rose:#f0bd78}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;color-scheme:light;background:#fff;color:var(--brule);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.nom{font-family:"Big Shoulders Stencil","Big Shoulders Stencil Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
@@ -13,15 +13,15 @@ h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(34px,5vw,46px)}h3{font-size
 a{color:inherit}svg,img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px,calc(50vw - 620px))}
-.bleu{background:var(--laser);color:#fff}
+.ardoise{background:var(--ardoise);color:#fff}
 header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:14px!important}
 .nom{font-size:30px;text-decoration:none}
 nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
-#haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center;padding-top:8px}
+#haut{background:radial-gradient(closest-side at 70% 50%,#76838a,var(--ardoise));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center;padding-top:8px}
 #haut p{margin:18px 0 26px;font-size:19px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rose);color:var(--brule);font-weight:600;text-decoration:none}
 [hidden]{display:none!important}
-#scene{justify-self:center;width:auto;height:auto;max-height:620px;filter:drop-shadow(-12px 16px 0 #101a86)}
+#scene{justify-self:center;width:auto;height:auto;max-height:620px;filter:drop-shadow(-12px 16px 0 #20272b)}
 .tete{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
 #filtres{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;color:inherit;cursor:pointer}
@@ -41,18 +41,19 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;color:inherit;
 #contact p{margin:14px 0 22px}
 footer{background:var(--nuit);color:#fff;font-size:15px;padding-block:26px!important}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 dialog{width:min(760px,calc(100vw - 32px));max-height:92dvh;padding:0;border:0;border-radius:8px;color:var(--brule);background:#fff}
-dialog::backdrop{background:#101a86d9}dialog .vue{border-radius:0}dialog div+div{padding:22px}dialog p{margin:8px 0 18px}
+dialog::backdrop{background:#1c2225e6}dialog .vue{border-radius:0}dialog div+div{padding:22px}dialog p{margin:8px 0 18px}
 #fermer{padding:0 18px;border:0;border-radius:4px;background:var(--brule);color:#fff}
 @media(max-width:640px){#haut,#contact,.trois{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){#haut{background:radial-gradient(closest-side at 50% 68%,#76838a,var(--ardoise))}}
 </style></head><body>
-<header class="band bleu"><a class="nom" href="#haut" data-nom>Dealeko</a><nav><a href="#creations">Créations</a><a href="#dessins">Dessins</a><a href="#contact">Contact</a></nav></header>
+<header class="band ardoise"><a class="nom" href="#haut" data-nom>Dealeko</a><nav><a href="#creations">Créations</a><a href="#dessins">Dessins</a><a href="#contact">Contact</a></nav></header>
 <main>
-<section id="haut" class="band bleu"><div><h1>Votre nom, gravé au laser</h1><p>Boules de Noël, ardoises, porte-clés : je découpe et je grave à la maison avec ma xTool M2. Voici ce qui sort de l'atelier.</p><a class="btn" href="#creations">Voir les créations</a></div><img id="scene" src="photos/mael.webp" width="880" height="1000" alt="Boule de Noël en bois découpé au prénom de Maël, avec un tracteur et des sapins"></section>
+<section id="haut" class="band ardoise"><div><h1>Votre nom, gravé au laser</h1><p>Boules de Noël, ardoises, porte-clés : je découpe et je grave à la maison avec ma xTool M2. Voici ce qui sort de l'atelier.</p><a class="btn" href="#creations">Voir les créations</a></div><img id="scene" src="photos/mael.webp" width="880" height="1000" alt="Boule de Noël en bois découpé au prénom de Maël, avec un tracteur et des sapins"></section>
 <section id="creations" class="band"><div class="tete"><h2>Les créations</h2><div id="filtres" role="group" aria-label="Filtrer par matière"></div></div><div id="galerie"></div></section>
 <section id="etapes" class="band bois"><h2>Du dessin à la pièce</h2><div class="trois"><div><img src="photos/dessin-mael.webp" alt="Dessin au trait de la boule Maël"><h3>Le dessin</h3><p>Tout part d'un motif en noir et blanc. Le noir guide le laser, avec le prénom au centre.</p></div><div><img src="photos/mael.webp" alt="La même boule, découpée et gravée dans le bois"><h3>La pièce</h3><p>Le laser grave les détails du tracteur en brunissant le bois, puis découpe les jours et le contour.</p></div></div></section>
 <section id="dessins" class="band"><h2>Dessins et projets</h2><p>Des motifs préparés pour le bois et l'ardoise, avant de passer sous le laser.</p><div id="planche"></div></section>
-<section id="contact" class="band bleu"><div><h2>Une pièce vous plaît&nbsp;?</h2><p id="ctexte"></p><a class="btn" id="clien" hidden></a></div><div id="plaque"></div></section>
+<section id="contact" class="band ardoise"><div><h2>Une pièce vous plaît&nbsp;?</h2><p id="ctexte"></p><a class="btn" id="clien" hidden></a></div><div id="plaque"></div></section>
 </main>
 <footer class="band"><details><summary>Mentions légales</summary><p>Site personnel présentant des créations, sans vente en ligne. Hébergement : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. xTool est une marque de son propriétaire ; ce site n'est pas affilié à xTool.</p></details></footer>
 <dialog id="fiche" aria-labelledby="ftitre"><div class="vue" id="fvue"></div><div><h3 id="ftitre"></h3><p id="ftexte"></p><button id="fermer">Fermer</button></div></dialog>
@@ -71,7 +72,7 @@ const liste=()=>{
 liste();
 $('planche').replaceChildren(...A.dessins.map(c=>{const b=document.createElement('button');b.append(img(c.image,''),el('span',c.titre));b.onclick=()=>ouvre(c.titre,c.texte||'Dessin prêt à graver ou à découper.',c.image);return b}));
 $('fermer').onclick=()=>$('fiche').close();$('fiche').onclick=e=>{if(e.target===$('fiche'))$('fiche').close()};
-$('plaque').innerHTML=`<svg viewBox="0 0 400 230" aria-hidden="true"><rect x="8" y="26" width="376" height="196" rx="16" fill="#101a86"/><rect x="18" y="10" width="376" height="196" rx="16" fill="#ecc48c" stroke="#34190b" stroke-width="4"/><path d="M40 56c90-18 220 14 332-6M34 104c120 18 230-20 344 4M40 164c110-20 210 14 334-4" fill="none" stroke="#d9a15f" stroke-width="4"/><circle cx="44" cy="36" r="8" fill="#2036f5"/><circle cx="368" cy="36" r="8" fill="#2036f5"/><text x="206" y="138" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="'Big Shoulders Stencil','Big Shoulders Stencil Display',Impact,sans-serif" font-weight="800" font-size="88" fill="#34190b"></text></svg>`;
+$('plaque').innerHTML=`<svg viewBox="0 0 400 230" aria-hidden="true"><rect x="8" y="26" width="376" height="196" rx="16" fill="#20272b"/><rect x="18" y="10" width="376" height="196" rx="16" fill="#ecc48c" stroke="#34190b" stroke-width="4"/><path d="M40 56c90-18 220 14 332-6M34 104c120 18 230-20 344 4M40 164c110-20 210 14 334-4" fill="none" stroke="#d9a15f" stroke-width="4"/><circle cx="44" cy="36" r="8" fill="#3b4449"/><circle cx="368" cy="36" r="8" fill="#3b4449"/><text x="206" y="138" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="'Big Shoulders Stencil','Big Shoulders Stencil Display',Impact,sans-serif" font-weight="800" font-size="88" fill="#34190b"></text></svg>`;
 $('plaque').querySelector('text').textContent=A.nom;document.querySelector('[data-nom]').textContent=A.nom;
 $('ctexte').textContent=A.contact?"Une question sur une création, une idée à partager ? Écrivez-moi.":"L'adresse pour m'écrire arrive bientôt.";
 if(A.contact){$('clien').hidden=false;$('clien').textContent=A.contact.replace(/^https?:\/\//,'');$('clien').href=A.contact.includes('://')?A.contact:'mailto:'+A.contact}
