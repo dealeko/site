@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Dealeko, atelier laser</title>
+<meta name="claude:search" content="Site vitrine d'un atelier de découpe et gravure laser, en français. On y parcourt une galerie de créations en bois, cuir et acrylique, filtrée par technique, avec une fiche pour chaque pièce. Grand fond bleu laser, paysage illustré en bois découpé, titres au pochoir. Portfolio, galerie d'artisan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Créations découpées, gravées et imprimées à la maison avec une xTool M2.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:wght@700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--laser:#2036f5;--nuit:#101a86;--bois:#ecc48c;--brule:#34190b;--rose:#ff4d94}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--brule);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nom{font-family:"Big Shoulders Stencil","Big Shoulders Stencil Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,52px)}h2{font-size:clamp(34px,5vw,46px)}h3{font-size:27px}p{margin:0;max-width:60ch}
+a{color:inherit}svg,img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px,calc(50vw - 620px))}
+.bleu{background:var(--laser);color:#fff}
+header{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:14px!important}
+.nom{font-size:30px;text-decoration:none}
+nav{display:flex;gap:20px}nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px}
+#haut{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:4vw;align-items:center;padding-top:8px}
+#haut p{margin:18px 0 26px;font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--rose);color:var(--brule);font-weight:600;text-decoration:none}
+[hidden]{display:none!important}
+.trace{stroke-dasharray:1;animation:t 7s ease-in-out infinite}
+@keyframes t{0%{stroke-dashoffset:1}65%,100%{stroke-dashoffset:0}}
+.tete{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+#filtres{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;color:inherit;cursor:pointer}
+#filtres button{padding:0 16px;border:2px solid var(--brule);border-radius:4px;background:none}
+#filtres [aria-pressed=true]{background:var(--brule);color:#fff}
+#note{margin-top:14px;font-size:15px}
+#galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 24px;margin-top:28px}
+#galerie button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:400}
+.vue{overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:var(--bois)}
+.vue>*{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#galerie button:hover .vue>*{transform:scale(1.04)}
+#galerie h3{margin:14px 0 2px}
+.bois{background:var(--bois)}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:30px}
+.trois svg{width:100%;margin-bottom:16px}.trois p{margin-top:6px}
+#contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5vw;align-items:center}
+#contact p{margin:14px 0 22px}
+footer{background:var(--nuit);color:#fff;font-size:15px;padding-block:26px!important}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+dialog{width:min(760px,calc(100vw - 32px));max-height:92dvh;padding:0;border:0;border-radius:8px;color:var(--brule);background:#fff}
+dialog::backdrop{background:#101a86d9}dialog .vue{border-radius:0}dialog div+div{padding:22px}dialog p{margin:8px 0 18px}
+#fermer{padding:0 18px;border:0;border-radius:4px;background:var(--brule);color:#fff}
+@media(max-width:640px){#haut,#contact,.trois{grid-template-columns:minmax(0,1fr)}.trois svg{max-width:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="band bleu"><a class="nom" href="#haut" data-nom>Dealeko</a><nav><a href="#creations">Créations</a><a href="#techniques">Techniques</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="haut" class="band bleu"><div><h1>Du bois, un laser et beaucoup d'idées</h1><p>Je dessine, découpe et grave des objets à la maison avec ma xTool M2. Voici ce qui sort de l'atelier.</p><a class="btn" href="#creations">Voir les créations</a></div><div id="scene"></div></section>
+<section id="creations" class="band"><div class="tete"><h2>Les créations</h2><div id="filtres" role="group" aria-label="Filtrer par technique"></div></div><p id="note" hidden>Exemples dessinés, en attendant les photos des vraies pièces.</p><div id="galerie"></div></section>
+<section id="techniques" class="band bois"><h2>Un même motif, trois façons de faire</h2><div class="trois" id="trois"></div></section>
+<section id="contact" class="band bleu"><div><h2>Une pièce vous plaît&nbsp;?</h2><p id="ctexte"></p><a class="btn" id="clien" hidden></a></div><div id="plaque"></div></section>
+</main>
+<footer class="band"><details><summary>Mentions légales</summary><p>Site personnel présentant des créations, sans vente en ligne. Hébergement : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. xTool est une marque de son propriétaire ; ce site n'est pas affilié à xTool.</p></details></footer>
+<dialog id="fiche" aria-labelledby="ftitre"><div class="vue" id="fvue"></div><div><h3 id="ftitre"></h3><p id="ftexte"></p><button id="fermer">Fermer</button></div></dialog>
+<script src="creations.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),A=window.ATELIER;
+const sapin=(x,y,h)=>{const w=h*.26;return `M${x} ${y-h}l${w*.6} ${h*.36}h${-w*.25}l${w*.45} ${h*.28}h${-w*.25}l${w*.45} ${h*.26}h${-w*.85}v${h*.1}h${-w*.3}v${-h*.1}h${-w*.85}l${w*.45} ${-h*.26}h${-w*.25}l${w*.45} ${-h*.28}h${-w*.25}z`};
+const plan=(d,c)=>`<path d="${d}" transform="translate(-7 9)" fill="#34190b" opacity=".3"/><path d="${d}" fill="${c}" stroke="#34190b" stroke-opacity=".45" stroke-width="1.5"/>`;
+const crete="M0 420C90 350 150 390 230 372S390 300 600 392";
+const foret=id=>`<defs><clipPath id="${id}"><circle cx="300" cy="300" r="252"/></clipPath><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="#fbe6c1"/><stop offset="1" stop-color="#f0c78f"/></linearGradient></defs>
+<circle cx="288" cy="314" r="282" fill="#101a86"/><circle cx="300" cy="300" r="282" fill="#d9a15f"/><circle cx="300" cy="300" r="280" fill="none" stroke="#34190b" stroke-width="4"/>
+<g clip-path="url(#${id})"><path fill="url(#${id}g)" d="M0 0h600v600H0z"/><circle cx="385" cy="178" r="62" fill="#34190b" opacity=".22"/><circle cx="392" cy="170" r="62" fill="#fff6e2"/>
+${plan("M0 330L95 235 150 280 245 160 330 275 385 232 470 310 530 262 600 330V600H0z","#e6b478")}
+<path d="M245 160l-34 43 24 -6 12 14 16 -10 22 10z" fill="#fff6e2"/>
+${plan(crete+"V600H0z"+sapin(110,392,92)+sapin(160,390,120)+sapin(430,350,96)+sapin(478,362,130)+sapin(520,380,90),"#c98d4c")}
+${plan("M0 470C120 410 220 470 330 440S500 420 600 470V600H0z"+sapin(70,455,150)+sapin(395,440,120),"#97592a")}
+<path d="M236 452v-52l46-36 46 36v52z" fill="#6d3a19"/><path d="M224 406l58-46 58 46-8 9-50-39-50 39z" fill="#34190b"/><path d="M270 414h24v24h-24z" fill="#ffd97a"/>
+${plan("M0 530C150 470 260 530 380 505S520 480 600 520V600H0z"+sapin(150,520,190)+sapin(470,510,215)+sapin(212,530,110),"#5a2e14")}</g>
+<circle cx="296" cy="304" r="252" fill="none" stroke="#34190b" stroke-width="9" opacity=".4"/><circle cx="300" cy="300" r="252" fill="none" stroke="#f3d19c" stroke-width="3"/>`;
+$('scene').innerHTML=`<svg viewBox="0 0 600 610" role="img" aria-label="Paysage de montagne et de sapins en bois découpé, en plusieurs couches">${foret('h')}<circle class="trace" pathLength="1" cx="300" cy="300" r="282" fill="none" stroke="#ff4d94" stroke-width="7" stroke-linecap="round"/></svg>`;
+
+const tour=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f}</g>`).join('');
+const cadre=(bg,s)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${bg}" d="M0 0h400v300H0z"/>${s}</svg>`;
+const branche=`<path d="M0 0V-88M0-34l-20-17M0-34l20-17M0-58l-17-15M0-58l17-15"/>`;
+const flocon=(x,y,k)=>[["-6 8","#34190b","0.35"],["0 0","#f6dcb0","1"]].map(([t,c,o])=>`<g transform="translate(${x} ${y})"><g transform="translate(${t}) scale(${k})" opacity="${o}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${tour(6,branche)}<circle r="20"/></g></g>`).join('');
+const renard=(o,b,n)=>`<path d="M-78-88L-28-54H28L78-88 72-8 0 74-72-8z" fill="${o}"/><path d="M-72-8L-30-14 0 26 30-14 72-8 0 74z" fill="${b}"/><path d="M-66-68l4 34 24-16zM66-68l-4 34-24-16z" fill="${n}"/><circle cx="-29" cy="-22" r="7" fill="${n}"/><circle cx="29" cy="-22" r="7" fill="${n}"/><path d="M-13 54h26L0 74z" fill="${n}"/>`;
+const D={
+paysage:()=>cadre('#2036f5',`<g transform="translate(62 12) scale(.46)">${foret('p'+Math.random().toString(36).slice(2))}</g>`),
+rosace:()=>cadre('#ff4d94',[[132,172,104],[268,128,104]].map(([x,y,r])=>`<circle cx="${x-8}" cy="${y+11}" r="${r}" fill="#34190b" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ecc48c" stroke="#34190b" stroke-width="3"/><g transform="translate(${x} ${y})" fill="none" stroke="#6d3a19" stroke-width="2.5"><circle r="90"/>${tour(12,'<path d="M0 0C-26-30-22-62 0-84 22-62 26-30 0 0M0-20V-62"/>')}<circle r="14" fill="#6d3a19"/></g>`).join('')),
+puzzle:()=>cadre('#ffd35c',`<g transform="translate(200 150)"><path d="M-128-118h240v240h-240z" fill="#34190b" opacity=".3"/><path d="M-120-128h240v240h-240z" fill="#19a7b8" stroke="#34190b" stroke-width="3"/><g transform="translate(0 2) scale(1.15)">${renard('#f47a20','#fff','#34190b')}</g><path d="M-40-128v50c22-12 22 32 0 20v50c-22-12-22 32 0 20v100M40-128v30c-22-12-22 32 0 20v70c22-12 22 32 0 20v100M-120-48h30c-12-22 32-22 20 0h60c-12 22 32 22 20 0h110M-120 32h40c-12 22 32 22 20 0h60c-12-22 32-22 20 0h100" fill="none" stroke="#34190b" stroke-width="2.5"/></g>`),
+cuir:()=>cadre('#bfe3e6',`<g transform="rotate(-14 200 150)"><path d="M66 96l34-26h210q16 0 16 16v128q0 16-16 16H100L66 204z" transform="translate(-7 11)" fill="#34190b" opacity=".3"/><path d="M66 96l34-26h210q16 0 16 16v128q0 16-16 16H100L66 204z" fill="#a4562a"/><path d="M78 102l27-20h203q6 0 6 6v124q0 6-6 6H105l-27-20z" fill="none" stroke="#f3d19c" stroke-width="2.5" stroke-dasharray="9 6"/><circle cx="100" cy="150" r="13" fill="#bfe3e6" stroke="#e9b949" stroke-width="6"/><path d="M96 150C50 120 20 170-60 140" fill="none" stroke="#34190b" stroke-width="7"/><g transform="translate(214 150)" fill="none" stroke="#4a210d" stroke-width="4"><circle r="52"/><path d="M0-44L11-11 44 0 11 11 0 44-11 11-44 0-11-11z" fill="#4a210d"/></g></g>`),
+flocon:()=>cadre('#101a86',`<path d="M118 0v60M278 0v40M352 0v176" stroke="#fff" stroke-width="2"/>`+flocon(118,150,1.02)+flocon(278,96,.66)+flocon(352,222,.5)),
+lampe:()=>cadre('#1b1140',`<circle cx="200" cy="126" r="138" fill="#4636c8" opacity=".35"/><circle cx="200" cy="126" r="104" fill="#8fa2ff" opacity=".3" stroke="#dfe5ff" stroke-width="3"/><path d="M232 46a84 84 0 1 0 38 126 70 70 0 0 1-38-126z" fill="#fff" opacity=".93"/><g fill="#fff"><path d="M252 84l5 13 13 5-13 5-5 13-5-13-13-5 13-5zM238 140l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g><path d="M96 226h208l14 42H82z" fill="#d9a15f"/><path d="M96 226h208l3 9H93z" fill="#ffe9c2"/><path d="M82 268h236v8H82z" fill="#6d3a19"/>`)};
+const vue=c=>{if(c.photo){const i=new Image;i.src=c.photo;i.alt=c.titre;i.loading='lazy';return i}const t=document.createElement('template');t.innerHTML=(D[c.dessin]||D.rosace)();return t.content.firstChild};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+let f='Tout';
+const liste=()=>{
+  $('filtres').replaceChildren(...['Tout',...new Set(A.creations.map(c=>c.technique))].map(n=>{const b=el('button',n);b.setAttribute('aria-pressed',n===f);b.onclick=()=>{f=n;liste();[...$('filtres').children].find(x=>x.textContent===n).focus()};return b}));
+  $('galerie').replaceChildren(...A.creations.filter(c=>f==='Tout'||c.technique===f).map(c=>{const b=document.createElement('button'),v=document.createElement('div');v.className='vue';v.append(vue(c));b.append(v,el('h3',c.titre),el('span',c.technique+', '+c.matiere.toLowerCase()));b.onclick=()=>{$('fvue').replaceChildren(vue(c));$('ftitre').textContent=c.titre;$('ftexte').textContent=c.texte;$('fiche').showModal()};return b}));
+};
+liste();$('note').hidden=!A.creations.some(c=>!c.photo);
+$('fermer').onclick=()=>$('fiche').close();$('fiche').onclick=e=>{if(e.target===$('fiche'))$('fiche').close()};
+const bloc=s=>`<svg viewBox="0 0 300 240" aria-hidden="true"><path d="M4 16h284v220H4z" fill="#34190b" opacity=".35"/><path d="M12 4h284v220H12z" fill="#fbe6c1" stroke="#34190b" stroke-width="3"/><g transform="translate(154 122)">${s}</g></svg>`;
+const T=[['Découpe','Le laser traverse la matière : le motif devient un vide, ou une pièce à part.',renard('#34190b','#fbe6c1','#fbe6c1')+'<path d="M-13 54h26L0 74z" fill="#34190b"/>'],
+['Gravure','Le laser brunit la surface, trait après trait, sans la traverser.',`<g fill="none" stroke="#8a4d22" stroke-width="3" stroke-linejoin="round"><path d="M-78-88L-28-54H28L78-88 72-8 0 74-72-8zM-72-8L-30-14 0 26 30-14 72-8M-66-68l4 34 24-16zM66-68l-4 34-24-16z"/><path d="M-44-44L-58-14M-32-46L-48-14M-18-48l-16 18M44-44l14 30M32-46l16 32M18-48l16 18M0-46v60M-9-46v46M9-46v46" stroke-width="2"/></g><g fill="#8a4d22"><circle cx="-29" cy="-20" r="7"/><circle cx="29" cy="-20" r="7"/><path d="M-13 54h26L0 74z"/></g>`],
+['Couleur',"L'encre est imprimée sur la pièce, puis le laser découpe le contour.",renard('#f47a20','#fff','#34190b')]];
+$('trois').innerHTML=T.map(([n,p,s])=>`<div>${bloc(s)}<h3>${n}</h3><p>${p}</p></div>`).join('');
+$('plaque').innerHTML=`<svg viewBox="0 0 400 230" aria-hidden="true"><rect x="8" y="26" width="376" height="196" rx="16" fill="#101a86"/><rect x="18" y="10" width="376" height="196" rx="16" fill="#ecc48c" stroke="#34190b" stroke-width="4"/><path d="M40 56c90-18 220 14 332-6M34 104c120 18 230-20 344 4M40 164c110-20 210 14 334-4" fill="none" stroke="#d9a15f" stroke-width="4"/><circle cx="44" cy="36" r="8" fill="#2036f5"/><circle cx="368" cy="36" r="8" fill="#2036f5"/><text x="206" y="138" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" font-family="'Big Shoulders Stencil','Big Shoulders Stencil Display',Impact,sans-serif" font-weight="800" font-size="88" fill="#34190b"></text></svg>`;
+$('plaque').querySelector('text').textContent=A.nom;document.querySelector('[data-nom]').textContent=A.nom;
+$('ctexte').textContent=A.contact?"Une question sur une création, une idée à partager ? Écrivez-moi.":"L'adresse pour m'écrire arrive bientôt.";
+if(A.contact){$('clien').hidden=false;$('clien').textContent=A.contact.replace(/^https?:\/\//,'');$('clien').href=A.contact.includes('://')?A.contact:'mailto:'+A.contact}
+}
+</script></body></html>
