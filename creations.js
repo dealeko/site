@@ -3,7 +3,7 @@
 // "dessin" est facultatif : le dessin d'origine, montré dans la fiche.
 window.ATELIER = {
   nom: "Dealeko",
-  contact: "", // adresse e-mail ou lien Instagram, Etsy…
+  contact: "contact@dealeko.fr", // adresse e-mail ou lien Instagram, Etsy…
   creations: [
     {"titre": "Boule de Noël Maël", "matiere": "Bois", "texte": "Un prénom ajouré, un tracteur gravé et des sapins découpés dans la même pièce de bois.", "photo": "photos/mael.webp", "dessin": "photos/dessin-mael.webp"},
     {"titre": "L'apéro de Jaco & Angel", "matiere": "Ardoise", "texte": "Un van au bord du lac et la table de l'apéro, gravés sur ardoise.", "photo": "photos/jaco.webp", "dessin": "photos/dessin-jaco.webp"},
